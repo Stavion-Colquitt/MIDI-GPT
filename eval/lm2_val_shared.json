@@ -1,0 +1,64 @@
+{
+ "files": {
+  "repo_tokenizer_json": {
+   "path": "C:\\Users\\stavi\\Projects\\midi-lm\\tokenizer.json",
+   "size": 454876,
+   "sha256": "5fa0ec180cc5bff744f35ab5128f6b0a5bb3845cbaceac29eaf53199c1f21e4d"
+  },
+  "lm2_data_val_bin": {
+   "path": "C:\\Users\\stavi\\Projects\\midi-lm\\data\\val.bin",
+   "missing": true
+  },
+  "shared_val_bin": {
+   "path": "D:\\Datasets\\lakh\\tokens_lm4\\val.bin",
+   "size": 39589710,
+   "sha256": "6c8568d0ab86b95df9be39ebde643723df108769678cc99c1eee632561a6d1fe"
+  }
+ },
+ "lm2_val_equals_shared_val": false,
+ "lm2_checkpoint": {
+  "file": "checkpoints/best.pt",
+  "cfg": {
+   "vocab": 8192,
+   "block": 1024,
+   "n_layer": 8,
+   "n_head": 6,
+   "n_embd": 384,
+   "dropout": 0.0
+  },
+  "step": 112000,
+  "val_loss_at_save": 1.2544458642601968,
+  "params_M": 17.74
+ },
+ "lm3_checkpoint": {
+  "file": "checkpoints_lm3/best.pt",
+  "cfg": {
+   "vocab": 8256,
+   "block": 2048,
+   "n_layer": 8,
+   "n_head": 6,
+   "n_embd": 384,
+   "dropout": 0.0
+  },
+  "step": 53000,
+  "val_loss_at_save": 1.0292389273643494,
+  "params_M": 18.15
+ },
+ "lm4_checkpoint": {
+  "file": "checkpoints_lm4/best.pt",
+  "cfg": {
+   "vocab": 8256,
+   "block": 2048,
+   "n_layer": 12,
+   "n_head": 8,
+   "n_embd": 512,
+   "dropout": 0.0
+  },
+  "step": 136000,
+  "val_loss_at_save": 1.0278009429574013,
+  "params_M": 43.11
+ },
+ "lm2_val_on_shared_windows": {
+  "skipped": "LM2 data/val.bin is not byte-identical to tokens_lm4/val.bin"
+ }
+}

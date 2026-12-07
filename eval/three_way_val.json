@@ -1,0 +1,91 @@
+{
+ "val_dir": "D:\\Datasets\\lakh\\tokens_lm4",
+ "batches": 300,
+ "micro": 8,
+ "window_block": 2048,
+ "scored_slice": 1024,
+ "tokenizers": {
+  "repo_root": {
+   "path": "C:\\Users\\stavi\\Projects\\midi-lm\\tokenizer.json",
+   "sha256": "5fa0ec180cc5bff744f35ab5128f6b0a5bb3845cbaceac29eaf53199c1f21e4d"
+  },
+  "hf_export": {
+   "path": "C:\\Users\\stavi\\Projects\\midi-lm\\hf_export\\tokenizer.json",
+   "sha256": "5fa0ec180cc5bff744f35ab5128f6b0a5bb3845cbaceac29eaf53199c1f21e4d"
+  },
+  "hf_export_lm3": {
+   "path": "C:\\Users\\stavi\\Projects\\midi-lm\\hf_export_lm3\\tokenizer.json",
+   "sha256": "5fa0ec180cc5bff744f35ab5128f6b0a5bb3845cbaceac29eaf53199c1f21e4d"
+  },
+  "hf_export_lm4": {
+   "path": "C:\\Users\\stavi\\Projects\\midi-lm\\hf_export_lm4\\tokenizer.json",
+   "sha256": "5fa0ec180cc5bff744f35ab5128f6b0a5bb3845cbaceac29eaf53199c1f21e4d"
+  }
+ },
+ "val_stream": {
+  "tokens": 19794855,
+  "songs": 2713,
+  "prefix_len_min": 6,
+  "prefix_len_max": 21,
+  "prefix_len_mean": 10.0,
+  "max_token_id": 8254,
+  "min_token_id": 2
+ },
+ "windows": {
+  "count": 2400,
+  "tokens_per_window": 1024
+ },
+ "results": {
+  "LM2": {
+   "params_M": 17.74,
+   "cfg": {
+    "vocab": 8192,
+    "block": 1024,
+    "n_layer": 8,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0.0
+   },
+   "step": 112000,
+   "val_loss_at_save": 1.2544458642601968,
+   "val_loss_token_weighted": 1.273,
+   "ppl": 3.571,
+   "val_loss_simple_mean": 1.2729,
+   "target_tokens_scored": 2452324
+  },
+  "LM3": {
+   "params_M": 18.15,
+   "cfg": {
+    "vocab": 8256,
+    "block": 2048,
+    "n_layer": 8,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0.0
+   },
+   "step": 53000,
+   "val_loss_at_save": 1.0292389273643494,
+   "val_loss_token_weighted": 2.0726,
+   "ppl": 7.946,
+   "val_loss_simple_mean": 2.0727,
+   "target_tokens_scored": 2452324
+  },
+  "LM4": {
+   "params_M": 43.11,
+   "cfg": {
+    "vocab": 8256,
+    "block": 2048,
+    "n_layer": 12,
+    "n_head": 8,
+    "n_embd": 512,
+    "dropout": 0.0
+   },
+   "step": 136000,
+   "val_loss_at_save": 1.0278009429574013,
+   "val_loss_token_weighted": 1.4388,
+   "ppl": 4.216,
+   "val_loss_simple_mean": 1.4386,
+   "target_tokens_scored": 2452324
+  }
+ }
+}
