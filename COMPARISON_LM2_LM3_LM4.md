@@ -95,3 +95,152 @@ model that failed to decode.
    held-out loss is on a slightly different split, so the fair statement is: LM 2 is a 17.7M from-scratch
    continuation model (1.273 on the shared windows), LM 3 is the first controllable one, and LM 4 is 2.4x bigger and
    clearly better at key and instruments but not at tempo or exact density.
+
+## 6. LM 2 as the control (null baseline)  [NEW, 2026-12-07]
+
+Script `scripts_compare\lm2_control_null.py`, results `scripts_compare\lm2_control_results.json`, generated MIDI
+`scripts_compare\lm2_control_midi\req_XX.mid`.
+
+LM 2 has no control vocabulary, so it cannot read the request. To get a chance level measured on exactly the same
+footing as LM 3 and LM 4, LM 2 was run through the identical script protocol and its output was then scored against
+the control that the request asked for, which LM 2 never saw.
+
+Same as LM 3 / LM 4: the 60 requests from `build_requests()` with `random.seed(0)`, 1,536 tokens per request,
+temperature 0.9, top_k 50, end-of-song blocked for the first 512 tokens, one `torch.manual_seed(request index)` per
+request, the same `score()` code, the same decode path (MidiTok REMI -> symusic -> `controls_from_score`).
+
+Forced differences, all from the model itself, not chosen:
+
+| item | what LM 2 used | why |
+|---|---|---|
+| start token | EOS (id 2) | LM 2's native unconditioned start, as in `generate.py` |
+| context | 1,024 tokens, **sliding window** | LM 2's `cfg.block` is 1,024; the loop is `model(idx[:, -1024:])`, exactly what `GPT.generate()` does |
+| control prefix | none | its 8,192-token vocabulary has no control tokens |
+| checkpoint | `checkpoints\best.pt`, step 112,000, val 1.2544 | 17.74M parameters |
+| runtime | 558 s on GPU 0 (RTX 4060), no other GPU used | this job |
+| decoded | 57 of 60 (3 outputs would not decode to MIDI) |  |
+
+| measurement | LM 2, scored against the unseen request | LM 3 | LM 4 | source |
+|---|---|---|---|---|
+| Tempo within 10% | **17.5%** | **55.9%** | 52.5% | `scripts_compare\lm2_control_results.json`; `lm3_eval\results.json`; `lm4_eval\results.json` |
+| Exact key | **1.8%** | **37.3%** | 64.4% | same |
+| Key allowing relative major/minor | **7.0%** | **40.7%** | 71.2% | same |
+| All requested instruments present | **5.3%** | **42.4%** | 50.8% | same |
+| Instrument recall (mean) | **41.2%** | **74.2%** | 78.8% | same |
+| Instrument precision (mean) | **49.7%** | **93.7%** | 98.0% | same |
+| Density bin exact | **28.1%** | **42.4%** | 39.0% | same |
+| Density bin within 1 | **71.9%** | **86.4%** | 89.8% | same |
+
+LM 2's tempo is also uncorrelated with the request it never saw: Pearson 0.07 and Spearman 0.08 over 57 decoded files,
+against 0.78 / 0.74 for LM 3 and 0.71 / 0.65 for LM 4.
+
+## 7. Shuffled-request null baseline  [NEW, 2026-12-07]
+
+Script `scripts_compare\shuffle_null.py`, results `scripts_compare\shuffle_null_results.json`. No new generation: the
+existing LM 3, LM 4 and LM 2 outputs are re-scored 200 times, each time against a random derangement of the 60
+requests (request i scored against request j's controls, never against itself), with the same `score()` code. Mean
+and spread over the 200 shuffles is the chance level; the difference against the real score is the control-following
+skill above chance.
+
+| metric | LM 3 real | LM 3 chance (sd) | LM 4 real | LM 4 chance (sd) | LM 2 real | LM 2 chance (sd) |
+|---|---|---|---|---|---|---|
+| Tempo within 10% | **55.9%** | 21.0 (4.6) | **52.5%** | 20.6 (4.6) | 17.5% | 19.0 (4.7) |
+| Exact key | **37.3%** | 3.5 (2.4) | **64.4%** | 4.2 (2.5) | 1.8% | 4.4 (2.8) |
+| Key allowing relative | **40.7%** | 6.5 (3.3) | **71.2%** | 8.2 (3.4) | 7.0% | 7.6 (3.6) |
+| All instruments present | **42.4%** | 5.5 (2.9) | **50.8%** | 6.8 (3.4) | 5.3% | 6.7 (2.8) |
+| Instrument recall | **74.2%** | 51.4 (1.5) | **78.8%** | 56.4 (1.6) | 41.2% | 42.1 (1.4) |
+| Instrument precision | **93.7%** | 63.6 (2.1) | **98.0%** | 70.1 (2.2) | 49.7% | 51.4 (2.8) |
+| Density bin exact | **42.4%** | 25.4 (5.7) | 39.0% | 22.3 (5.2) | 28.1% | 22.0 (4.8) |
+| Density bin within 1 | **86.4%** | 66.6 (4.8) | **89.8%** | 62.6 (5.7) | 71.9% | 58.2 (5.5) |
+
+Reading: every LM 3 and LM 4 metric is clearly above its own shuffled null (tempo +35.0 and +31.9 points, exact key
++33.8 and +60.2). LM 2 sits on the null on every control metric and slightly below it on some, which is the useful
+built-in check: the harness does not leak the request into the score.
+
+## 8. Tempo failures, in plain numbers  [NEW, 2026-12-07]
+
+Script `scripts_compare\tempo_analysis.py`, results `scripts_compare\tempo_analysis.json`. This is analysis of the
+files that already exist (LM 3, LM 4, LM 2), plus the `decoder_check` block that re-reads every generated MIDI file.
+
+1. **Not an octave error.** Ratio generated/requested is never near 0.5 or 2: 0 of 59 files are half time and 0 of 59
+   are double time for both LM 3 and LM 4. Ratio range 0.71 to 1.70 (LM 3) and 0.61 to 1.70 (LM 4); 10th to 90th
+   percentile 0.80 to 1.17 (LM 3) and 0.79 to 1.29 (LM 4). Mean absolute relative error 13.1% (LM 3) / 15.6% (LM 4).
+2. **Tempo is pulled toward one value.** 121.3 BPM is the single most common generated tempo: 21 of 59 files for
+   LM 3 (35.6%) and 23 of 59 for LM 4 (39.0%), whatever was asked.
+3. **The error grows the further the request is from the 115-129 bin.** Mean ratio by requested bin (LM 3 / LM 4):
+   70-84: 1.15 / 1.21 (too fast); 100-114: 1.07 / 1.08; 115-129: 1.08 / 1.02; 130-149: 0.97 / 0.96;
+   150-174: 0.91 / 0.90 (too slow). Within 10%: 70-84 50.0% / 46.2%, 100-114 30.0% / 33.3%,
+   130-149 81.2% / 62.5%, 150-174 50.0% / 50.0%. This is shrinkage toward the mode, in both directions.
+4. **Minor-key requests are worse.** Tempo within 10%: major 61.8% / 60.6%, minor 48.0% / 42.3%.
+5. **Instrument count matters little.** 3 instruments 48.6% / 50.0%, 4 instruments 66.7% / 56.5%.
+6. **The scorer is not the cause.** The scorer takes the median of all tempo events. Re-measuring from the first
+   tempo event instead: 59.3% (LM 3) and 50.8% (LM 4), against 57.6% and 52.5% with the median. Only 5 (LM 3) and 6
+   (LM 4) of 59 files contain more than one tempo event, and the median differs by more than 10% of the request in
+   5.1% and 6.8% of files. Two pathological files count as failures either way (LM 3 `req_02`, 317 tempo events;
+   LM 4 `req_23`, 134 tempo events).
+7. **The control format has a ceiling, and the models are below it, not at it.** Tempo is one token over 8 bins
+   (edges 70, 85, 100, 115, 130, 150, 175 BPM, median width 17.5 BPM) while the request is a continuous BPM and the
+   pass tolerance is +-10%. A model that lands uniformly inside the right bin would score 89.8%; hitting the bin
+   centre would score 100%. The models are at 52.5 to 55.9%, so the coarse bins are not the binding limit.
+8. **The model does read the tempo token, weakly, at the point where the tempo token is chosen.**
+   `scripts_compare\tempo_probe.py` (one forward pass per prefix, no generation, `tempo_probe.json`): restricted to
+   the 32 `Tempo_*` tokens in the vocabulary, the highest-probability tempo token falls in the requested bin 80.0%
+   of the time for LM 3 and 70.0% for LM 4, and it is never the same value when the prefix's tempo token is swapped
+   to the opposite bin (0.0% unchanged). But tempo tokens carry only 0.38% (LM 3) and 0.24% (LM 4) of the
+   probability mass at that position, and the overall most likely next token is never a tempo token, so tempo is a
+   weak pull beside the musical prior.
+
+LM 2, the unconditioned reference: 17.5% within 10%, ratio sd 0.449, 1.8% half time, 5.3% double time, 26 of 57
+files with more than one tempo event. Unconditioned output drifts; it does not sit on a tempo.
+
+## 9. What this implies for the next version  [NEW, 2026-12-07]
+
+### Findings (measured, from sections 6 to 8)
+
+- LM 4 is 2.4x the parameters of LM 3 on 2.4x the data and tempo following went **down**, 52.5% against 55.9%
+  within 10% (both against a chance level of about 21%). Key following went up a lot over the same change
+  (37.3% to 64.4%). So the capability that scale did not buy is specifically tempo.
+- Tempo errors are not octave errors. They are moderate, biased toward one tempo (121.3 BPM in 36 to 39% of files)
+  and grow as the request moves away from the middle of the range.
+- The measurement is sound: swapping the scorer's definition (median against first tempo event) moves the number by
+  under 4 points, and the shuffled null is 21% for tempo against 52 to 56% real.
+- The model does see the tempo token (top tempo token moves with it) but gives tempo a very small share of the
+  probability mass.
+
+### Hypotheses (not tested, labelled as hypotheses)
+
+- **H1.** The tempo token is one token at the very start of a 2,048-token sequence, so its gradient signal is a
+  single position against thousands of musical positions. A bigger model may fit the data prior (the dense 120 BPM
+  cluster) better without fitting this one token better.
+- **H2.** The 8 coarse bins and a 32-value output tempo vocabulary built on a 6.8 BPM grid mean the model must map a
+  range to a point, and the most likely point in the data is 121.3 BPM. Shrinkage toward that point is what the
+  numbers look like.
+- **H3.** The training data is tempo-skewed (dense around 120 BPM), so the prior over tempo is much stronger than the
+  one-token condition, and LM 4's extra data adds more mass at the mode rather than more signal for rare tempos.
+- **H4.** Minor-key requests and low requests (70-84) correlate in the data with slower, sparser material, so the
+  model's other control tokens pull tempo away from the request.
+
+### Three candidate fixes, ranked by the evidence above (none of them is verified to work)
+
+1. **Put a training loss on the tempo itself (tempo-conditioned or auxiliary tempo loss).** Strongest evidence:
+   tempo tokens hold under 0.4% of the next-token mass, and the generated tempo collapses to 121.3 BPM regardless of
+   the request, while the same model follows key strongly. Weighting the tempo token position (or adding a small
+   auxiliary head that predicts the requested tempo from the prefix, or the model's tempo token from the music) gives
+   the model a direct reason to use the token. No claim that it fixes the metric.
+2. **Make the tempo condition finer, or two-part.** Evidence: the pass tolerance (+-10%) is narrower than the median
+   bin (17.5 BPM) for 10% of the requests, the exact-bin rate is already 40 to 44% while within-10% is 52 to 56%, so
+   part of the loss is inside the right bin, and the output vocabulary is on a 6.8 BPM grid while the input is a
+   17.5 BPM range. Finer bins, or two tokens (bin plus offset), remove avoidable ambiguity. Cheapest to try.
+3. **Re-balance the training data by tempo (tempo-stratified sampling).** Evidence: generated tempo is dominated by
+   the 121.3 BPM mode and the error grows with distance from the middle of the range; if the mode is a data artefact,
+   sampling songs more evenly over 70 to 175 BPM puts mass where the requests are. Note this contradicts nothing
+   measured, but nothing here proves the data is the cause.
+
+Ranked last, and explicitly not recommended first: more parameters or more data. That is the one intervention already
+run (LM 3 to LM 4) and tempo following did not improve.
+
+### The takeaway, stated plainly
+
+**Scale did not change tempo following: LM 4 has 2.4x the parameters and about 2.4x the training data of LM 3 and
+scored 52.5% against 55.9% on tempo within 10%, both far above the 21% chance level. The problem is in how tempo is
+conditioned and trained on, not in model size or data volume.**

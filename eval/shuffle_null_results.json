@@ -1,0 +1,210 @@
+{
+ "method": "request i's OUTPUT scored against request j's REQUESTED controls, j != i, derangement, same score() code as eval_lm3.py; no new generation",
+ "shuffles": 200,
+ "seed": 2026,
+ "files": {
+  "LM3": "C:\\Users\\stavi\\Projects\\midi-lm\\lm3_eval\\results.json",
+  "LM4": "C:\\Users\\stavi\\Projects\\midi-lm\\lm4_eval\\results.json",
+  "LM2": "C:\\Users\\stavi\\Projects\\midi-lm\\scripts_compare\\lm2_control_results.json"
+ },
+ "models": {
+  "LM3": {
+   "tempo_ok_10pct": {
+    "chance_mean": 0.2097,
+    "chance_sd": 0.0462,
+    "chance_min": 0.0678,
+    "chance_max": 0.322,
+    "real": 0.5593,
+    "real_minus_chance": 0.3497
+   },
+   "key_exact": {
+    "chance_mean": 0.0349,
+    "chance_sd": 0.0237,
+    "chance_min": 0.0,
+    "chance_max": 0.1186,
+    "real": 0.3729,
+    "real_minus_chance": 0.338
+   },
+   "key_relative_ok": {
+    "chance_mean": 0.0647,
+    "chance_sd": 0.0327,
+    "chance_min": 0.0,
+    "chance_max": 0.1695,
+    "real": 0.4068,
+    "real_minus_chance": 0.3421
+   },
+   "inst_all_present": {
+    "chance_mean": 0.0547,
+    "chance_sd": 0.0292,
+    "chance_min": 0.0,
+    "chance_max": 0.1695,
+    "real": 0.4237,
+    "real_minus_chance": 0.3691
+   },
+   "inst_recall": {
+    "chance_mean": 0.5136,
+    "chance_sd": 0.0149,
+    "chance_min": 0.4775,
+    "chance_max": 0.5608,
+    "real": 0.7416,
+    "real_minus_chance": 0.228
+   },
+   "inst_precision": {
+    "chance_mean": 0.6364,
+    "chance_sd": 0.0213,
+    "chance_min": 0.5874,
+    "chance_max": 0.6896,
+    "real": 0.9367,
+    "real_minus_chance": 0.3003
+   },
+   "density_exact": {
+    "chance_mean": 0.2537,
+    "chance_sd": 0.057,
+    "chance_min": 0.1017,
+    "chance_max": 0.3898,
+    "real": 0.4237,
+    "real_minus_chance": 0.17
+   },
+   "density_within1": {
+    "chance_mean": 0.6656,
+    "chance_sd": 0.0483,
+    "chance_min": 0.5085,
+    "chance_max": 0.7627,
+    "real": 0.8644,
+    "real_minus_chance": 0.1988
+   }
+  },
+  "LM4": {
+   "tempo_ok_10pct": {
+    "chance_mean": 0.206,
+    "chance_sd": 0.0457,
+    "chance_min": 0.1017,
+    "chance_max": 0.339,
+    "real": 0.5254,
+    "real_minus_chance": 0.3194
+   },
+   "key_exact": {
+    "chance_mean": 0.0422,
+    "chance_sd": 0.0251,
+    "chance_min": 0.0,
+    "chance_max": 0.1186,
+    "real": 0.6441,
+    "real_minus_chance": 0.6019
+   },
+   "key_relative_ok": {
+    "chance_mean": 0.0817,
+    "chance_sd": 0.0335,
+    "chance_min": 0.0,
+    "chance_max": 0.2034,
+    "real": 0.7119,
+    "real_minus_chance": 0.6302
+   },
+   "inst_all_present": {
+    "chance_mean": 0.0684,
+    "chance_sd": 0.0341,
+    "chance_min": 0.0,
+    "chance_max": 0.1864,
+    "real": 0.5085,
+    "real_minus_chance": 0.4401
+   },
+   "inst_recall": {
+    "chance_mean": 0.5635,
+    "chance_sd": 0.016,
+    "chance_min": 0.5171,
+    "chance_max": 0.6074,
+    "real": 0.7882,
+    "real_minus_chance": 0.2247
+   },
+   "inst_precision": {
+    "chance_mean": 0.7009,
+    "chance_sd": 0.0216,
+    "chance_min": 0.6414,
+    "chance_max": 0.7614,
+    "real": 0.9799,
+    "real_minus_chance": 0.279
+   },
+   "density_exact": {
+    "chance_mean": 0.2231,
+    "chance_sd": 0.0515,
+    "chance_min": 0.1017,
+    "chance_max": 0.3559,
+    "real": 0.3898,
+    "real_minus_chance": 0.1668
+   },
+   "density_within1": {
+    "chance_mean": 0.626,
+    "chance_sd": 0.0567,
+    "chance_min": 0.4915,
+    "chance_max": 0.7797,
+    "real": 0.8983,
+    "real_minus_chance": 0.2723
+   }
+  },
+  "LM2": {
+   "tempo_ok_10pct": {
+    "chance_mean": 0.1897,
+    "chance_sd": 0.0468,
+    "chance_min": 0.0702,
+    "chance_max": 0.3333,
+    "real": 0.1754,
+    "real_minus_chance": -0.0143
+   },
+   "key_exact": {
+    "chance_mean": 0.0438,
+    "chance_sd": 0.0283,
+    "chance_min": 0.0,
+    "chance_max": 0.1404,
+    "real": 0.0175,
+    "real_minus_chance": -0.0262
+   },
+   "key_relative_ok": {
+    "chance_mean": 0.0757,
+    "chance_sd": 0.0359,
+    "chance_min": 0.0,
+    "chance_max": 0.193,
+    "real": 0.0702,
+    "real_minus_chance": -0.0055
+   },
+   "inst_all_present": {
+    "chance_mean": 0.0668,
+    "chance_sd": 0.028,
+    "chance_min": 0.0,
+    "chance_max": 0.1404,
+    "real": 0.0526,
+    "real_minus_chance": -0.0142
+   },
+   "inst_recall": {
+    "chance_mean": 0.4209,
+    "chance_sd": 0.0139,
+    "chance_min": 0.3845,
+    "chance_max": 0.4562,
+    "real": 0.4123,
+    "real_minus_chance": -0.0085
+   },
+   "inst_precision": {
+    "chance_mean": 0.514,
+    "chance_sd": 0.0284,
+    "chance_min": 0.4492,
+    "chance_max": 0.6065,
+    "real": 0.4974,
+    "real_minus_chance": -0.0166
+   },
+   "density_exact": {
+    "chance_mean": 0.2199,
+    "chance_sd": 0.0478,
+    "chance_min": 0.0877,
+    "chance_max": 0.3684,
+    "real": 0.2807,
+    "real_minus_chance": 0.0608
+   },
+   "density_within1": {
+    "chance_mean": 0.5824,
+    "chance_sd": 0.0548,
+    "chance_min": 0.4386,
+    "chance_max": 0.7018,
+    "real": 0.7193,
+    "real_minus_chance": 0.1369
+   }
+  }
+ }
+}

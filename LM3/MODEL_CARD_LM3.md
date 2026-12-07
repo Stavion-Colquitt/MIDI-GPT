@@ -140,3 +140,16 @@ Check anything before releasing it commercially.
 
 - LM 2: [huggingface.co/Stavion-Colquitt/MIDI-GPT-LM2](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM2)
 - Code and training details: [github.com/Stavion-Colquitt/MIDI-GPT](https://github.com/Stavion-Colquitt/MIDI-GPT)
+
+## Chance level and tempo (new, 2026-12-07)
+
+**How much of this is above chance.** The same 59 decoded files re-scored 200 times against shuffled requests
+(`eval/shuffle_null.py`, same scoring code, no new generation): tempo within 10% is 55.9% real against a chance level
+of 21.0% (sd 4.6), exact key 37.3% against 3.5%, all requested instruments present 42.4% against 5.5%, density within
+1 86.4% against 66.6%. Source: `eval/shuffle_null_results.json`.
+
+**Tempo.** 121.3 BPM is the most common generated tempo (21 of 59 files) whatever was requested, no file is at half
+or double time, and the mean ratio is 1.15 for requests of 70 to 84 BPM against 0.91 for 150 to 174 BPM, so the error
+grows with distance from the middle of the range (`eval/tempo_analysis.json`). Re-measuring the files from their
+first tempo event instead of the median moves the score by under 2 points (59.3% against 57.6%), so the scorer is not
+the cause. See `docs/NULL_BASELINE_AND_TEMPO.md`.

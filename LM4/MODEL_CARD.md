@@ -163,3 +163,18 @@ before releasing it.
 - LM 3: [huggingface.co/Stavion-Colquitt/MIDI-GPT-LM3](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM3)
 - LM 2: [huggingface.co/Stavion-Colquitt/MIDI-GPT-LM2](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM2)
 - Code and training details: [github.com/Stavion-Colquitt/MIDI-GPT](https://github.com/Stavion-Colquitt/MIDI-GPT)
+
+## Chance level and tempo (new, 2026-12-07)
+
+**How much of this is above chance.** The same 59 decoded files re-scored 200 times against shuffled requests
+(`eval/shuffle_null.py`, same scoring code, no new generation): tempo within 10% is 52.5% real against a chance level
+of 20.6% (sd 4.6), exact key 64.4% against 4.2%, all requested instruments present 50.8% against 6.8%, density within
+1 89.8% against 62.6%. LM 2, which cannot read a request, scores 17.5% / 1.8% / 5.3% / 71.9% on the same four
+metrics, i.e. at chance. Source: `eval/shuffle_null_results.json`, `eval/lm2_control_results.json`.
+
+**Tempo did not improve with scale.** LM 4 has 2.4x the parameters and about 2.4x the training data of LM 3 and scores
+52.5% tempo within 10% against LM 3's 55.9%. The failures are not octave errors (no file at half or double time), the
+generated tempo collapses to 121.3 BPM in 23 of 59 files, and the mean ratio is 1.21 for requests of 70 to 84 BPM
+against 0.90 for 150 to 174 BPM. Re-measuring from the first tempo event instead of the median moves the score by
+under 2 points (50.8% against 52.5%), so the scorer is not the cause. Three ranked candidate fixes for the next
+version are in `docs/NULL_BASELINE_AND_TEMPO.md` and section 9 of `COMPARISON_LM2_LM3_LM4.md`.

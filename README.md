@@ -37,18 +37,51 @@ block 2,048). LM 2 has no control tokens, so it has no control metrics.
 | Val loss, published protocol | n/a | 1.1129 (ppl 3.04) | 1.0987 (ppl 3.00) |
 | Val loss, own held-out pass | 1.3055 (ppl 3.69) | n/a | n/a |
 | Val loss, same 1,024-token windows, no prefix | 1.2730 | 2.0726 | 1.4388 |
-| Decoded | n/a | 98.3% | 98.3% |
-| Tempo within 10% | n/a | 55.9% | 52.5% |
-| Exact key | n/a | 37.3% | 64.4% |
-| Key allowing relative major/minor | n/a | 40.7% | 71.2% |
-| All requested instruments present | n/a | 42.4% | 50.8% |
-| Instrument recall / precision | n/a | 74.2% / 93.7% | 78.8% / 98.0% |
-| Density bin exact / within 1 | n/a | 42.4% / 86.4% | 39.0% / 89.8% |
+| Decoded | 57 of 60 | 98.3% | 98.3% |
+| Tempo within 10% | 17.5% (chance 19.0%) | 55.9% (chance 21.0%) | 52.5% (chance 20.6%) |
+| Exact key | 1.8% (4.4%) | 37.3% (3.5%) | 64.4% (4.2%) |
+| Key allowing relative major/minor | 7.0% (7.6%) | 40.7% (6.5%) | 71.2% (8.2%) |
+| All requested instruments present | 5.3% (6.7%) | 42.4% (5.5%) | 50.8% (6.8%) |
+| Instrument recall / precision | 41.2% / 49.7% (42.1 / 51.4) | 74.2% / 93.7% (51.4 / 63.6) | 78.8% / 98.0% (56.4 / 70.1) |
+| Density bin exact / within 1 | 28.1% / 71.9% (22.0 / 58.2) | 42.4% / 86.4% (25.4 / 66.6) | 39.0% / 89.8% (22.3 / 62.6) |
 | Mean beats generated | n/a | 136.1 | 184.3 |
 | Mean tracks | n/a | 3.0 | 3.1 |
 
+**New (2026-12-07), the LM 2 column and the numbers in brackets.** LM 2 has no control tokens, so it cannot read a
+request. Its column is a null baseline: LM 2 was run through the same protocol (`eval/lm2_control_null.py`: the same
+60 seeded requests, 1,536 tokens, temperature 0.9, top_k 50, same scoring code, start token EOS, sliding window of
+1,024) and its unconditioned output was scored against the request it never saw. The number in brackets is the
+shuffled-request chance level (`eval/shuffle_null.py`: the same outputs re-scored 200 times against a random
+derangement of the 60 requests, same scoring code, no new generation). LM 2 sits on its chance level everywhere,
+which is the check that the harness does not leak the request. Sources: `eval/lm2_control_results.json`,
+`eval/shuffle_null_results.json`, `LM3/results/`, `LM4/results/`.
+
 Short version: LM 4 is much better at key (64.4% against 37.3% exact) and instruments, slightly worse at tempo
 (52.5% against 55.9% within 10%) and at exact density, and writes longer pieces at the same token budget.
+
+## Tempo: why the bigger model did not help (new, 2026-12-07)
+
+Full analysis in `docs/NULL_BASELINE_AND_TEMPO.md` and `COMPARISON_LM2_LM3_LM4.md` (sections 6 to 9); numbers from
+`eval/tempo_analysis.json` and `eval/tempo_probe.json`, computed on the existing LM 3, LM 4 and LM 2 output files.
+
+- Tempo errors are **not** octave errors: 0 of 59 files half time, 0 of 59 double time, for both models. Ratios stay
+  between about 0.6 and 1.7.
+- Generated tempo is **pulled toward 121.3 BPM**: that one value is 21 of 59 LM 3 files and 23 of 59 LM 4 files,
+  whatever the request. Mean ratio is 1.15 (LM 3) / 1.21 (LM 4) for requests of 70 to 84 BPM and 0.91 / 0.90 for
+  requests of 150 to 174 BPM, so the error grows with distance from the middle of the range.
+- The measurement is not the problem: re-measuring the same files from their first tempo event instead of the median
+  moves the score by under 4 points (59.3% against 57.6% for LM 3, 50.8% against 52.5% for LM 4). Only 5 and 6 of 59
+  files contain more than one tempo event.
+- The coarse control bin is not the binding limit either: 8 bins with a median width of 17.5 BPM could still reach
+  89.8% within 10% if the model landed anywhere inside the right bin; the models are at 52.5 to 55.9%.
+- The model does read the tempo token, but weakly: restricted to the 32 tempo tokens in the vocabulary, the most
+  probable tempo token falls in the requested bin 80.0% (LM 3) / 70.0% (LM 4) of the time and always changes when the
+  prefix's tempo token is swapped, yet all tempo tokens together carry only 0.38% / 0.24% of the probability mass.
+
+**Scale did not change tempo following** (2.4x parameters and about 2.4x data, 52.5% against 55.9%, chance about 21%),
+so the fix is probably not more parameters or more data. Three candidate fixes are ranked in section 9 of
+`COMPARISON_LM2_LM3_LM4.md` (a loss on the tempo itself, finer or two-part tempo conditioning, tempo-balanced data
+sampling). None of them has been run yet.
 
 ## Repo layout
 
@@ -56,8 +89,10 @@ Short version: LM 4 is much better at key (64.4% against 37.3% exact) and instru
 LM2/   code, model card, results for LM 2 (from scratch, 1,024 context, unconditional)
 LM3/   code, model card, results for LM 3 (fine-tuned from LM 2, control prefix)
 LM4/   code, model card, results for LM 4 (43.1M, Lakh + GigaMIDI)
-eval/  protocol check and three-way validation loss scripts + their JSON output
-docs/  the original combined LM 2 + LM 3 README, kept as history
+eval/  protocol check, three-way validation loss, LM 2 null-control run, shuffled-request null, tempo analysis
+       and tempo probe scripts + their JSON output
+docs/  the original combined LM 2 + LM 3 README, kept as history; NULL_BASELINE_AND_TEMPO.md (LM 2 control and
+       tempo analysis write-up)
 ```
 
 Paths inside each folder keep their original names (`train*.py`, `eval_lm*.py`, `generate*.py`, `model.py`,

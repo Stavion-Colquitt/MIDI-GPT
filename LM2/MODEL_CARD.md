@@ -60,3 +60,20 @@ songs, so outputs can echo familiar patterns; check anything before releasing it
 Code and weights: MIT. Training data: Lakh MIDI Dataset (CC BY 4.0), credit Colin Raffel, *Learning-Based Methods
 for Comparing Sequences, with Applications to Audio-to-MIDI Alignment and Matching*, PhD thesis, Columbia
 University, 2016.
+
+## Null baseline and tempo (new, 2026-12-07)
+
+LM 2 cannot read a request (no control tokens), so it is the null control for the LM 3 / LM 4 control-following
+numbers. Run through the identical protocol (`eval/lm2_control_null.py`: same 60 seeded requests, 1,536 tokens,
+temperature 0.9, top_k 50, same scoring code; LM 2's own start token EOS and its 1,024-token sliding window) and
+scored against the request it never saw, LM 2 gets 17.5% tempo within 10%, 1.8% exact key and 5.3% of the requested
+instruments, against a shuffled-request chance level of 19.0%, 4.4% and 6.7% (`eval/shuffle_null_results.json`). For
+comparison, LM 3 reaches 55.9% / 37.3% / 42.4% and LM 4 52.5% / 64.4% / 50.8%. LM 2's tempo does not correlate with
+the unseen request at all (Spearman 0.08).
+
+Tempo is also where scale failed: LM 4 has 2.4x the parameters and about 2.4x the data of LM 3 and did not improve
+tempo following (52.5% against 55.9%). The failures are not octave errors (no file at half or double time), the
+generated tempo collapses to 121.3 BPM in 36 to 39% of files, and the error grows with distance from the middle of
+the requested BPM range. Details, the checks that ruled out the scorer and the coarse control bin, and three ranked
+candidate fixes for the next version are in `docs/NULL_BASELINE_AND_TEMPO.md` and sections 6 to 9 of
+`COMPARISON_LM2_LM3_LM4.md`.
