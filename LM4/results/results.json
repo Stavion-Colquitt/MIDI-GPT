@@ -1,0 +1,3292 @@
+{
+ "checkpoint": "best.pt",
+ "step": 136000,
+ "val_loss": 1.0278009429574013,
+ "tokens_per_request": 1536,
+ "top_k": 50,
+ "temperature": 0.9,
+ "block": 2048,
+ "n_requests": 60,
+ "elapsed_s": 1237.6,
+ "results": [
+  {
+   "id": "req_00",
+   "asked": {
+    "index": 0,
+    "tempo_bpm": 158.7,
+    "key": "C# minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Strings"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 148.4,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "C# major",
+    "key_conf": 0.807,
+    "instruments": [
+     "Strings"
+    ],
+    "density": 17.1,
+    "density_bin": 5
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 34.5,
+    "tracks": 3,
+    "tempo_err_bpm": -10.3,
+    "tempo_ok_10pct": true,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Strings"
+    ],
+    "inst_missing": [
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.333,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 3.333
+   }
+  },
+  {
+   "id": "req_01",
+   "asked": {
+    "index": 1,
+    "tempo_bpm": 112.5,
+    "key": "A major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Strings",
+     "SynthLead"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 3,
+   "got": {
+    "tempo": 94.2,
+    "tempo_bin": 2,
+    "time_sig": "4/4",
+    "key": "A major",
+    "key_conf": 0.856,
+    "instruments": [
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 3.57,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 252.0,
+    "tracks": 2,
+    "tempo_err_bpm": -18.3,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Strings",
+     "SynthLead"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.5,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 5.5
+   }
+  },
+  {
+   "id": "req_02",
+   "asked": {
+    "index": 2,
+    "tempo_bpm": 123.0,
+    "key": "A major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 4,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "A major",
+    "key_conf": 0.747,
+    "instruments": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "density": 2.85,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 260.0,
+    "tracks": 3,
+    "tempo_err_bpm": -1.7,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 6.0
+   }
+  },
+  {
+   "id": "req_03",
+   "asked": {
+    "index": 3,
+    "tempo_bpm": 134.9,
+    "key": "Ab major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Strings"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 148.4,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "Ab major",
+    "key_conf": 0.815,
+    "instruments": [
+     "Bass",
+     "Strings",
+     "DRUMS"
+    ],
+    "density": 3.74,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 207.5,
+    "tracks": 3,
+    "tempo_err_bpm": 13.5,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "Strings",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 5.0
+   }
+  },
+  {
+   "id": "req_04",
+   "asked": {
+    "index": 4,
+    "tempo_bpm": 146.6,
+    "key": "A minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthPad",
+     "SynthLead"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "A minor",
+    "key_conf": 0.873,
+    "instruments": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "density": 10.11,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 90.5,
+    "tracks": 4,
+    "tempo_err_bpm": -25.3,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "SynthPad"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": false,
+    "score_val": 3.75
+   }
+  },
+  {
+   "id": "req_05",
+   "asked": {
+    "index": 5,
+    "tempo_bpm": 107.1,
+    "key": "Bb major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthLead"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 3,
+   "got": {
+    "tempo": 114.5,
+    "tempo_bin": 3,
+    "time_sig": "4/4",
+    "key": "Bb major",
+    "key_conf": 0.693,
+    "instruments": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "density": 26.51,
+    "density_bin": 5
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 25.5,
+    "tracks": 4,
+    "tempo_err_bpm": 7.4,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 6.0
+   }
+  },
+  {
+   "id": "req_06",
+   "asked": {
+    "index": 6,
+    "tempo_bpm": 116.5,
+    "key": "E minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Piano",
+     "SynthLead"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 4,
+   "got": {
+    "tempo": 128.1,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "E minor",
+    "key_conf": 0.705,
+    "instruments": [
+     "Piano",
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "density": 2.19,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 322.0,
+    "tracks": 4,
+    "tempo_err_bpm": 11.6,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Piano",
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 6.0
+   }
+  },
+  {
+   "id": "req_07",
+   "asked": {
+    "index": 7,
+    "tempo_bpm": 79.8,
+    "key": "C minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthLead"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 80.7,
+    "tempo_bin": 1,
+    "time_sig": "4/4",
+    "key": "C major",
+    "key_conf": 0.709,
+    "instruments": [
+     "Bass"
+    ],
+    "density": 22.21,
+    "density_bin": 5
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 34.0,
+    "tracks": 1,
+    "tempo_err_bpm": 0.9,
+    "tempo_ok_10pct": true,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass"
+    ],
+    "inst_missing": [
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.333,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 3.333
+   }
+  },
+  {
+   "id": "req_08",
+   "asked": {
+    "index": 8,
+    "tempo_bpm": 156.9,
+    "key": "Bb major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Organ"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "Bb major",
+    "key_conf": 0.95,
+    "instruments": [
+     "Organ",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 9.15,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 75.0,
+    "tracks": 3,
+    "tempo_err_bpm": -35.6,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Organ",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 5.0
+   }
+  },
+  {
+   "id": "req_09",
+   "asked": {
+    "index": 9,
+    "tempo_bpm": 143.9,
+    "key": "D major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthLead"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "G major",
+    "key_conf": 0.87,
+    "instruments": [
+     "Bass",
+     "SynthLead"
+    ],
+    "density": 2.26,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 276.0,
+    "tracks": 2,
+    "tempo_err_bpm": -22.6,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass",
+     "SynthLead"
+    ],
+    "inst_missing": [
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.667,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 3.667
+   }
+  },
+  {
+   "id": "req_10",
+   "asked": {
+    "index": 10,
+    "tempo_bpm": 95.1,
+    "key": "E major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Piano",
+     "Brass"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 2,
+   "got": {
+    "tempo": 101.0,
+    "tempo_bin": 3,
+    "time_sig": "4/4",
+    "key": "E major",
+    "key_conf": 0.966,
+    "instruments": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 7.34,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 119.0,
+    "tracks": 3,
+    "tempo_err_bpm": 5.9,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Brass"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 6.75
+   }
+  },
+  {
+   "id": "req_11",
+   "asked": {
+    "index": 11,
+    "tempo_bpm": 161.9,
+    "key": "Eb minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Strings"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "Eb major",
+    "key_conf": 0.809,
+    "instruments": [
+     "Bass",
+     "Strings",
+     "DRUMS"
+    ],
+    "density": 3.79,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 242.5,
+    "tracks": 3,
+    "tempo_err_bpm": -40.6,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass",
+     "Strings",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 3.0
+   }
+  },
+  {
+   "id": "req_12",
+   "asked": {
+    "index": 12,
+    "tempo_bpm": 144.2,
+    "key": "F minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass",
+     "SynthLead"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 134.8,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "F minor",
+    "key_conf": 0.834,
+    "instruments": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "density": 4.64,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 148.0,
+    "tracks": 6,
+    "tempo_err_bpm": -9.4,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Brass"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 5.75
+   }
+  },
+  {
+   "id": "req_13",
+   "asked": {
+    "index": 13,
+    "tempo_bpm": 171.2,
+    "key": "G minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthPad",
+     "Piano"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "D minor",
+    "key_conf": 0.935,
+    "instruments": [
+     "Bass",
+     "Reed",
+     "SynthPad",
+     "DRUMS"
+    ],
+    "density": 10.19,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 59.0,
+    "tracks": 6,
+    "tempo_err_bpm": -49.9,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass",
+     "SynthPad",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Piano"
+    ],
+    "inst_extra": [
+     "Reed"
+    ],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 0.75,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 3.5
+   }
+  },
+  {
+   "id": "req_14",
+   "asked": {
+    "index": 14,
+    "tempo_bpm": 103.3,
+    "key": "G major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar",
+     "Brass"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 3,
+   "got": null,
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": false,
+    "beats": 186.25,
+    "tracks": 0,
+    "score_val": 0.0
+   }
+  },
+  {
+   "id": "req_15",
+   "asked": {
+    "index": 15,
+    "tempo_bpm": 73.5,
+    "key": "A minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthPad",
+     "Piano"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "A minor",
+    "key_conf": 0.835,
+    "instruments": [
+     "Piano"
+    ],
+    "density": 2.91,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 248.88,
+    "tracks": 1,
+    "tempo_err_bpm": 47.8,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Piano"
+    ],
+    "inst_missing": [
+     "Bass",
+     "SynthPad",
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.25,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 4.25
+   }
+  },
+  {
+   "id": "req_16",
+   "asked": {
+    "index": 16,
+    "tempo_bpm": 141.3,
+    "key": "E major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Piano"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "E major",
+    "key_conf": 0.861,
+    "instruments": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 3.93,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 250.0,
+    "tracks": 3,
+    "tempo_err_bpm": -20.0,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 5.0
+   }
+  },
+  {
+   "id": "req_17",
+   "asked": {
+    "index": 17,
+    "tempo_bpm": 164.3,
+    "key": "F minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass",
+     "Organ"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 151.8,
+    "tempo_bin": 6,
+    "time_sig": "4/4",
+    "key": "C# major",
+    "key_conf": 0.829,
+    "instruments": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "density": 6.56,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 135.75,
+    "tracks": 3,
+    "tempo_err_bpm": -12.5,
+    "tempo_ok_10pct": true,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Organ"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 4.75
+   }
+  },
+  {
+   "id": "req_18",
+   "asked": {
+    "index": 18,
+    "tempo_bpm": 124.8,
+    "key": "G major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Organ"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 4,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "G major",
+    "key_conf": 0.927,
+    "instruments": [
+     "Organ",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 5.47,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 153.25,
+    "tracks": 3,
+    "tempo_err_bpm": -3.5,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Organ",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 6.0
+   }
+  },
+  {
+   "id": "req_19",
+   "asked": {
+    "index": 19,
+    "tempo_bpm": 130.9,
+    "key": "D minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Organ",
+     "Brass"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 134.8,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "D minor",
+    "key_conf": 0.746,
+    "instruments": [
+     "Bass"
+    ],
+    "density": 4.4,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 159.25,
+    "tracks": 1,
+    "tempo_err_bpm": 3.9,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass"
+    ],
+    "inst_missing": [
+     "Organ",
+     "Brass",
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.25,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 6.25
+   }
+  },
+  {
+   "id": "req_20",
+   "asked": {
+    "index": 20,
+    "tempo_bpm": 78.6,
+    "key": "G minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthPad"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 80.7,
+    "tempo_bin": 1,
+    "time_sig": "4/4",
+    "key": "G major",
+    "key_conf": 0.684,
+    "instruments": [
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 4.6,
+    "density_bin": 3
+   },
+   "tokens": 1020,
+   "ended": true,
+   "scores": {
+    "decoded": true,
+    "beats": 110.75,
+    "tracks": 3,
+    "tempo_err_bpm": 2.1,
+    "tempo_ok_10pct": true,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "SynthPad"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.667,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 4.667
+   }
+  },
+  {
+   "id": "req_21",
+   "asked": {
+    "index": 21,
+    "tempo_bpm": 158.7,
+    "key": "G major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Organ"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 168.7,
+    "tempo_bin": 6,
+    "time_sig": "4/4",
+    "key": "G major",
+    "key_conf": 0.918,
+    "instruments": [
+     "Organ",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 5.36,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 160.0,
+    "tracks": 3,
+    "tempo_err_bpm": 10.0,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Organ",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 7.0
+   }
+  },
+  {
+   "id": "req_22",
+   "asked": {
+    "index": 22,
+    "tempo_bpm": 82.3,
+    "key": "G major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass",
+     "Guitar"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "G major",
+    "key_conf": 0.937,
+    "instruments": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 8.58,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 104.5,
+    "tracks": 3,
+    "tempo_err_bpm": 39.0,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Brass"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 4.75
+   }
+  },
+  {
+   "id": "req_23",
+   "asked": {
+    "index": 23,
+    "tempo_bpm": 114.7,
+    "key": "C# major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 3,
+   "got": {
+    "tempo": 145.0,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "none",
+    "key_conf": 0.45,
+    "instruments": [
+     "Bass"
+    ],
+    "density": 0.6,
+    "density_bin": 0
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 771.0,
+    "tracks": 1,
+    "tempo_err_bpm": 30.3,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass"
+    ],
+    "inst_missing": [
+     "Brass",
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.333,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": false,
+    "score_val": 1.333
+   }
+  },
+  {
+   "id": "req_24",
+   "asked": {
+    "index": 24,
+    "tempo_bpm": 159.8,
+    "key": "G major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 148.4,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "G major",
+    "key_conf": 0.766,
+    "instruments": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "density": 2.64,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 261.62,
+    "tracks": 3,
+    "tempo_err_bpm": -11.4,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 6.0
+   }
+  },
+  {
+   "id": "req_25",
+   "asked": {
+    "index": 25,
+    "tempo_bpm": 72.8,
+    "key": "Ab minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthLead"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 101.0,
+    "tempo_bin": 3,
+    "time_sig": "4/4",
+    "key": "C# major",
+    "key_conf": 0.698,
+    "instruments": [
+     "Bass",
+     "SynthLead"
+    ],
+    "density": 1.6,
+    "density_bin": 1
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 315.0,
+    "tracks": 2,
+    "tempo_err_bpm": 28.2,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass",
+     "SynthLead"
+    ],
+    "inst_missing": [
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.667,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 3.667
+   }
+  },
+  {
+   "id": "req_26",
+   "asked": {
+    "index": 26,
+    "tempo_bpm": 111.1,
+    "key": "B major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Piano"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 3,
+   "got": {
+    "tempo": 161.9,
+    "tempo_bin": 6,
+    "time_sig": "4/4",
+    "key": "C# minor",
+    "key_conf": 0.704,
+    "instruments": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 3.52,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 271.75,
+    "tracks": 3,
+    "tempo_err_bpm": 50.8,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 3.0
+   }
+  },
+  {
+   "id": "req_27",
+   "asked": {
+    "index": 27,
+    "tempo_bpm": 90.4,
+    "key": "F major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthPad"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 2,
+   "got": {
+    "tempo": 101.0,
+    "tempo_bin": 3,
+    "time_sig": "4/4",
+    "key": "F major",
+    "key_conf": 0.85,
+    "instruments": [
+     "SynthPad"
+    ],
+    "density": 1.23,
+    "density_bin": 1
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 304.12,
+    "tracks": 1,
+    "tempo_err_bpm": 10.6,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "SynthPad"
+    ],
+    "inst_missing": [
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.333,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 4.333
+   }
+  },
+  {
+   "id": "req_28",
+   "asked": {
+    "index": 28,
+    "tempo_bpm": 146.4,
+    "key": "C# major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthLead"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 141.6,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "C# major",
+    "key_conf": 0.84,
+    "instruments": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "density": 15.3,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 61.75,
+    "tracks": 4,
+    "tempo_err_bpm": -4.8,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 7.0
+   }
+  },
+  {
+   "id": "req_29",
+   "asked": {
+    "index": 29,
+    "tempo_bpm": 135.2,
+    "key": "Ab major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 148.4,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "Ab major",
+    "key_conf": 0.748,
+    "instruments": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 2.97,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 302.0,
+    "tracks": 3,
+    "tempo_err_bpm": 13.2,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 6.0
+   }
+  },
+  {
+   "id": "req_30",
+   "asked": {
+    "index": 30,
+    "tempo_bpm": 137.9,
+    "key": "B major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar",
+     "Piano"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "B major",
+    "key_conf": 0.778,
+    "instruments": [
+     "Piano",
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 8.62,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 87.12,
+    "tracks": 5,
+    "tempo_err_bpm": -16.6,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Piano",
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 6.0
+   }
+  },
+  {
+   "id": "req_31",
+   "asked": {
+    "index": 31,
+    "tempo_bpm": 74.1,
+    "key": "Eb major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar",
+     "Strings"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 80.7,
+    "tempo_bin": 1,
+    "time_sig": "4/4",
+    "key": "Eb major",
+    "key_conf": 0.826,
+    "instruments": [
+     "Bass",
+     "Strings",
+     "DRUMS"
+    ],
+    "density": 3.96,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 172.0,
+    "tracks": 4,
+    "tempo_err_bpm": 6.6,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "Strings",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Guitar"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 5.75
+   }
+  },
+  {
+   "id": "req_32",
+   "asked": {
+    "index": 32,
+    "tempo_bpm": 165.0,
+    "key": "Eb minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Organ"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "Eb minor",
+    "key_conf": 0.75,
+    "instruments": [
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 2.98,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 275.5,
+    "tracks": 2,
+    "tempo_err_bpm": -43.7,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Organ"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.667,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 5.667
+   }
+  },
+  {
+   "id": "req_33",
+   "asked": {
+    "index": 33,
+    "tempo_bpm": 171.5,
+    "key": "C# major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 168.7,
+    "tempo_bin": 6,
+    "time_sig": "4/4",
+    "key": "C# major",
+    "key_conf": 0.916,
+    "instruments": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "density": 3.62,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 237.0,
+    "tracks": 4,
+    "tempo_err_bpm": -2.8,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 7.0
+   }
+  },
+  {
+   "id": "req_34",
+   "asked": {
+    "index": 34,
+    "tempo_bpm": 105.9,
+    "key": "Ab major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthLead"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 3,
+   "got": {
+    "tempo": 107.7,
+    "tempo_bin": 3,
+    "time_sig": "4/4",
+    "key": "C# major",
+    "key_conf": 0.687,
+    "instruments": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "density": 7.49,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 117.5,
+    "tracks": 3,
+    "tempo_err_bpm": 1.8,
+    "tempo_ok_10pct": true,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 4.0
+   }
+  },
+  {
+   "id": "req_35",
+   "asked": {
+    "index": 35,
+    "tempo_bpm": 139.9,
+    "key": "C major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Organ",
+     "SynthPad"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 141.6,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "C major",
+    "key_conf": 0.92,
+    "instruments": [
+     "Organ",
+     "Bass",
+     "Strings",
+     "Brass",
+     "DRUMS"
+    ],
+    "density": 5.81,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 152.0,
+    "tracks": 6,
+    "tempo_err_bpm": 1.7,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Organ",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "SynthPad"
+    ],
+    "inst_extra": [
+     "Strings",
+     "Brass"
+    ],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 0.6,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 6.35
+   }
+  },
+  {
+   "id": "req_36",
+   "asked": {
+    "index": 36,
+    "tempo_bpm": 138.1,
+    "key": "C minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar",
+     "SynthLead"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "C minor",
+    "key_conf": 0.812,
+    "instruments": [
+     "Guitar",
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "density": 6.46,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 148.0,
+    "tracks": 4,
+    "tempo_err_bpm": -16.8,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Guitar",
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": false,
+    "score_val": 4.0
+   }
+  },
+  {
+   "id": "req_37",
+   "asked": {
+    "index": 37,
+    "tempo_bpm": 118.1,
+    "key": "D major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Organ",
+     "Piano"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 4,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "B minor",
+    "key_conf": 0.835,
+    "instruments": [
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 4.19,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 178.62,
+    "tracks": 2,
+    "tempo_err_bpm": 3.2,
+    "tempo_ok_10pct": true,
+    "key_exact": false,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Piano",
+     "Organ"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.5,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 5.5
+   }
+  },
+  {
+   "id": "req_38",
+   "asked": {
+    "index": 38,
+    "tempo_bpm": 84.2,
+    "key": "Eb minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthLead",
+     "Strings"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 67.1,
+    "tempo_bin": 0,
+    "time_sig": "4/4",
+    "key": "Eb minor",
+    "key_conf": 0.747,
+    "instruments": [
+     "Strings"
+    ],
+    "density": 0.99,
+    "density_bin": 0
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 500.0,
+    "tracks": 1,
+    "tempo_err_bpm": -17.1,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Strings"
+    ],
+    "inst_missing": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.25,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": false,
+    "score_val": 3.25
+   }
+  },
+  {
+   "id": "req_39",
+   "asked": {
+    "index": 39,
+    "tempo_bpm": 132.0,
+    "key": "Ab minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Organ"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 141.6,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "Ab minor",
+    "key_conf": 0.812,
+    "instruments": [
+     "Organ",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 6.31,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 150.62,
+    "tracks": 3,
+    "tempo_err_bpm": 9.6,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Organ",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 7.0
+   }
+  },
+  {
+   "id": "req_40",
+   "asked": {
+    "index": 40,
+    "tempo_bpm": 110.7,
+    "key": "C# minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Piano"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 3,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "C# minor",
+    "key_conf": 0.942,
+    "instruments": [
+     "Piano",
+     "Bass"
+    ],
+    "density": 3.71,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 232.0,
+    "tracks": 2,
+    "tempo_err_bpm": 10.6,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Piano",
+     "Bass"
+    ],
+    "inst_missing": [
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.667,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 6.667
+   }
+  },
+  {
+   "id": "req_41",
+   "asked": {
+    "index": 41,
+    "tempo_bpm": 143.4,
+    "key": "F major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 148.4,
+    "tempo_bin": 5,
+    "time_sig": "4/4",
+    "key": "F major",
+    "key_conf": 0.898,
+    "instruments": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 12.8,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 80.0,
+    "tracks": 3,
+    "tempo_err_bpm": 5.0,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 7.0
+   }
+  },
+  {
+   "id": "req_42",
+   "asked": {
+    "index": 42,
+    "tempo_bpm": 109.8,
+    "key": "A minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Piano",
+     "SynthPad"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 3,
+   "got": {
+    "tempo": 67.1,
+    "tempo_bin": 0,
+    "time_sig": "4/4",
+    "key": "C major",
+    "key_conf": 0.739,
+    "instruments": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 7.94,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 108.0,
+    "tracks": 3,
+    "tempo_err_bpm": -42.7,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "SynthPad"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 3.75
+   }
+  },
+  {
+   "id": "req_43",
+   "asked": {
+    "index": 43,
+    "tempo_bpm": 151.1,
+    "key": "Bb minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "Eb major",
+    "key_conf": 0.828,
+    "instruments": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 10.73,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 94.0,
+    "tracks": 3,
+    "tempo_err_bpm": -29.8,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 4.0
+   }
+  },
+  {
+   "id": "req_44",
+   "asked": {
+    "index": 44,
+    "tempo_bpm": 76.7,
+    "key": "Bb minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthPad"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 87.4,
+    "tempo_bin": 2,
+    "time_sig": "4/4",
+    "key": "Bb minor",
+    "key_conf": 0.845,
+    "instruments": [
+     "Brass",
+     "SynthPad",
+     "DRUMS"
+    ],
+    "density": 1.69,
+    "density_bin": 1
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 380.0,
+    "tracks": 3,
+    "tempo_err_bpm": 10.7,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "SynthPad",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Bass"
+    ],
+    "inst_extra": [
+     "Brass"
+    ],
+    "inst_all_present": false,
+    "inst_recall": 0.667,
+    "inst_precision": 0.667,
+    "density_exact": false,
+    "density_within1": false,
+    "score_val": 3.334
+   }
+  },
+  {
+   "id": "req_45",
+   "asked": {
+    "index": 45,
+    "tempo_bpm": 165.3,
+    "key": "G minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Piano"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "G minor",
+    "key_conf": 0.791,
+    "instruments": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 5.44,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 163.62,
+    "tracks": 3,
+    "tempo_err_bpm": -44.0,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 5.0
+   }
+  },
+  {
+   "id": "req_46",
+   "asked": {
+    "index": 46,
+    "tempo_bpm": 104.2,
+    "key": "D minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 3,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "C major",
+    "key_conf": 0.775,
+    "instruments": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "density": 9.57,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 80.0,
+    "tracks": 3,
+    "tempo_err_bpm": 17.1,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 4.0
+   }
+  },
+  {
+   "id": "req_47",
+   "asked": {
+    "index": 47,
+    "tempo_bpm": 89.7,
+    "key": "Ab minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 2,
+   "got": {
+    "tempo": 73.9,
+    "tempo_bin": 1,
+    "time_sig": "4/4",
+    "key": "Ab minor",
+    "key_conf": 0.705,
+    "instruments": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "density": 3.99,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 147.5,
+    "tracks": 4,
+    "tempo_err_bpm": -15.8,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 6.0
+   }
+  },
+  {
+   "id": "req_48",
+   "asked": {
+    "index": 48,
+    "tempo_bpm": 173.6,
+    "key": "C minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Strings",
+     "Piano"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 182.3,
+    "tempo_bin": 7,
+    "time_sig": "4/4",
+    "key": "C minor",
+    "key_conf": 0.921,
+    "instruments": [
+     "Bass",
+     "Strings"
+    ],
+    "density": 1.98,
+    "density_bin": 1
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 335.0,
+    "tracks": 2,
+    "tempo_err_bpm": 8.7,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "Strings"
+    ],
+    "inst_missing": [
+     "Piano",
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.5,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 5.5
+   }
+  },
+  {
+   "id": "req_49",
+   "asked": {
+    "index": 49,
+    "tempo_bpm": 71.5,
+    "key": "C major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "A minor",
+    "key_conf": 0.854,
+    "instruments": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 2.9,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 280.0,
+    "tracks": 3,
+    "tempo_err_bpm": 49.8,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 4.0
+   }
+  },
+  {
+   "id": "req_50",
+   "asked": {
+    "index": 50,
+    "tempo_bpm": 133.9,
+    "key": "F# major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Strings",
+     "Organ"
+    ],
+    "density_bin": 2
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "B major",
+    "key_conf": 0.931,
+    "instruments": [
+     "ChromPerc",
+     "Organ",
+     "Bass",
+     "Strings",
+     "DRUMS"
+    ],
+    "density": 14.93,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 44.0,
+    "tracks": 5,
+    "tempo_err_bpm": -12.6,
+    "tempo_ok_10pct": true,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Organ",
+     "Bass",
+     "Strings",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [
+     "ChromPerc"
+    ],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 0.8,
+    "density_exact": false,
+    "density_within1": false,
+    "score_val": 2.8
+   }
+  },
+  {
+   "id": "req_51",
+   "asked": {
+    "index": 51,
+    "tempo_bpm": 80.5,
+    "key": "C minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Piano"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "F major",
+    "key_conf": 0.756,
+    "instruments": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 8.36,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 108.0,
+    "tracks": 3,
+    "tempo_err_bpm": 40.8,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Piano",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 3.0
+   }
+  },
+  {
+   "id": "req_52",
+   "asked": {
+    "index": 52,
+    "tempo_bpm": 166.0,
+    "key": "Eb major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar",
+     "Organ"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 155.2,
+    "tempo_bin": 6,
+    "time_sig": "4/4",
+    "key": "Eb major",
+    "key_conf": 0.964,
+    "instruments": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 10.27,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 94.0,
+    "tracks": 4,
+    "tempo_err_bpm": -10.8,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Organ"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.75,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 5.75
+   }
+  },
+  {
+   "id": "req_53",
+   "asked": {
+    "index": 53,
+    "tempo_bpm": 82.1,
+    "key": "E major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Brass",
+     "Piano"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 73.9,
+    "tempo_bin": 1,
+    "time_sig": "4/4",
+    "key": "none",
+    "key_conf": 0.0,
+    "instruments": [
+     "DRUMS"
+    ],
+    "density": 3.31,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 238.0,
+    "tracks": 1,
+    "tempo_err_bpm": -8.2,
+    "tempo_ok_10pct": true,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Piano",
+     "Bass",
+     "Brass"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.25,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 3.25
+   }
+  },
+  {
+   "id": "req_54",
+   "asked": {
+    "index": 54,
+    "tempo_bpm": 74.3,
+    "key": "A minor",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthLead",
+     "Strings"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 73.9,
+    "tempo_bin": 1,
+    "time_sig": "4/4",
+    "key": "A minor",
+    "key_conf": 0.713,
+    "instruments": [
+     "Bass",
+     "Strings"
+    ],
+    "density": 7.26,
+    "density_bin": 3
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 80.0,
+    "tracks": 2,
+    "tempo_err_bpm": -0.4,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "Strings"
+    ],
+    "inst_missing": [
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.5,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 6.5
+   }
+  },
+  {
+   "id": "req_55",
+   "asked": {
+    "index": 55,
+    "tempo_bpm": 168.5,
+    "key": "C# major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Organ",
+     "Brass"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 6,
+   "got": {
+    "tempo": 209.4,
+    "tempo_bin": 7,
+    "time_sig": "4/4",
+    "key": "C# major",
+    "key_conf": 0.706,
+    "instruments": [
+     "Organ",
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "density": 31.06,
+    "density_bin": 5
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 18.12,
+    "tracks": 5,
+    "tempo_err_bpm": 40.9,
+    "tempo_ok_10pct": false,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Organ",
+     "Bass",
+     "Brass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 5.0
+   }
+  },
+  {
+   "id": "req_56",
+   "asked": {
+    "index": 56,
+    "tempo_bpm": 137.2,
+    "key": "B major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar"
+    ],
+    "density_bin": 4
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 128.1,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "B major",
+    "key_conf": 0.895,
+    "instruments": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 8.62,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 98.0,
+    "tracks": 5,
+    "tempo_err_bpm": -9.1,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": true,
+    "density_within1": true,
+    "score_val": 7.0
+   }
+  },
+  {
+   "id": "req_57",
+   "asked": {
+    "index": 57,
+    "tempo_bpm": 131.6,
+    "key": "C major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Guitar"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 5,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "C major",
+    "key_conf": 0.795,
+    "instruments": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 13.17,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 59.0,
+    "tracks": 3,
+    "tempo_err_bpm": -10.3,
+    "tempo_ok_10pct": true,
+    "key_exact": true,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Guitar",
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 6.0
+   }
+  },
+  {
+   "id": "req_58",
+   "asked": {
+    "index": 58,
+    "tempo_bpm": 105.0,
+    "key": "B major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "Strings"
+    ],
+    "density_bin": 1
+   },
+   "asked_tempo_bin": 3,
+   "got": {
+    "tempo": 121.3,
+    "tempo_bin": 4,
+    "time_sig": "4/4",
+    "key": "Ab minor",
+    "key_conf": 0.861,
+    "instruments": [
+     "Bass",
+     "DRUMS"
+    ],
+    "density": 2.01,
+    "density_bin": 2
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 396.0,
+    "tracks": 2,
+    "tempo_err_bpm": 16.3,
+    "tempo_ok_10pct": false,
+    "key_exact": false,
+    "key_relative_ok": true,
+    "inst_hit": [
+     "Bass",
+     "DRUMS"
+    ],
+    "inst_missing": [
+     "Strings"
+    ],
+    "inst_extra": [],
+    "inst_all_present": false,
+    "inst_recall": 0.667,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 3.667
+   }
+  },
+  {
+   "id": "req_59",
+   "asked": {
+    "index": 59,
+    "tempo_bpm": 74.3,
+    "key": "F major",
+    "time_sig": "4/4",
+    "instruments": [
+     "DRUMS",
+     "Bass",
+     "SynthLead"
+    ],
+    "density_bin": 3
+   },
+   "asked_tempo_bin": 1,
+   "got": {
+    "tempo": 80.7,
+    "tempo_bin": 1,
+    "time_sig": "4/4",
+    "key": "Bb major",
+    "key_conf": 0.907,
+    "instruments": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "density": 13.77,
+    "density_bin": 4
+   },
+   "tokens": 1536,
+   "ended": false,
+   "scores": {
+    "decoded": true,
+    "beats": 64.25,
+    "tracks": 3,
+    "tempo_err_bpm": 6.4,
+    "tempo_ok_10pct": true,
+    "key_exact": false,
+    "key_relative_ok": false,
+    "inst_hit": [
+     "Bass",
+     "SynthLead",
+     "DRUMS"
+    ],
+    "inst_missing": [],
+    "inst_extra": [],
+    "inst_all_present": true,
+    "inst_recall": 1.0,
+    "inst_precision": 1.0,
+    "density_exact": false,
+    "density_within1": true,
+    "score_val": 4.0
+   }
+  }
+ ]
+}

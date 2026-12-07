@@ -1,0 +1,32 @@
+{
+ "val_dir": "D:\\Datasets\\lakh\\tokens_lm4",
+ "batches": 300,
+ "micro": 8,
+ "block": 2048,
+ "results": {
+  "LM3 best.pt": {
+   "params_M": 18.2,
+   "ckpt_step": 53000,
+   "ckpt_val_loss_at_save": 1.0292389273643494,
+   "val_loss": 1.1129,
+   "ppl": 3.043
+  },
+  "LM4 best.pt": {
+   "params_M": 43.1,
+   "ckpt_step": 136000,
+   "ckpt_val_loss_at_save": 1.0278009429574013,
+   "val_loss": 1.0987,
+   "ppl": 3.0
+  },
+  "paired_LM4_minus_LM3": {
+   "mean": -0.0143,
+   "se": 0.0012,
+   "ci95": [
+    -0.0166,
+    -0.0119
+   ],
+   "lm4_better_batches": 233,
+   "n_batches": 300
+  }
+ }
+}
