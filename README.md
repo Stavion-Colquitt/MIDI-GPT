@@ -2,7 +2,8 @@
 
 > AI-assisted with Claude; creative and technical decisions are Stavion's.
 
-Three decoder-only GPTs trained from scratch (LM 3 is fine-tuned from LM 2) on symbolic MIDI for my "instrumental
+Four decoder-only GPTs (LM 4B is LM 4 plus a short fine-tune) trained from scratch (LM 3 is fine-tuned from LM 2)
+on symbolic MIDI for my "instrumental
 maker" project. Every track of a song goes into one token stream (MidiTok REMI + BPE, instrument tokens say who
 plays), so the models learn whole arrangements: drums, bass, guitars, keys, strings. **LM 2** writes MIDI from
 nothing, **LM 3** and **LM 4** write it to a short request (tempo, time signature, key, instrument families, note
@@ -26,27 +27,30 @@ Full detail, per-column source files and caveats: [`COMPARISON_LM2_LM3_LM4.md`](
 LM 3 and LM 4 were scored with the same protocol (60 seeded requests, 1,536 tokens, temperature 0.9, top_k 50,
 block 2,048). LM 2 has no control tokens, so it has no control metrics.
 
-| | LM 2 | LM 3 | LM 4 |
-|---|---|---|---|
-| Parameters | 17.7M | 18.2M | 43.1M |
-| Layers / heads / d_model | 8 / 6 / 384 | 8 / 6 / 384 | 12 / 8 / 512 |
-| Vocabulary | 8,192 | 8,256 (8,192 + 64 control) | 8,256 (8,192 + 64 control) |
-| Context | 1,024 | 2,048 | 2,048 |
-| Start | from scratch | fine-tuned from LM 2 | from scratch |
-| Training songs | Lakh (count not recorded) | 170,570 (Lakh dedupe v1) | 402,807 (Lakh dedupe v2 + GigaMIDI) |
-| Training tokens | 1.24B | 1.24B | 2.99B |
-| Val loss, published protocol | n/a | 1.1129 (ppl 3.04) | 1.0987 (ppl 3.00) |
-| Val loss, own held-out pass | 1.3055 (ppl 3.69) | n/a | n/a |
-| Val loss, same 1,024-token windows, no prefix | 1.2730 | 2.0726 | 1.4388 |
-| Decoded | 57 of 60 | 98.3% | 98.3% |
-| Tempo within 10% | 17.5% (chance 19.0%) | 55.9% (chance 21.0%) | 52.5% (chance 20.6%) |
-| Exact key | 1.8% (4.4%) | 37.3% (3.5%) | 64.4% (4.2%) |
-| Key allowing relative major/minor | 7.0% (7.6%) | 40.7% (6.5%) | 71.2% (8.2%) |
-| All requested instruments present | 5.3% (6.7%) | 42.4% (5.5%) | 50.8% (6.8%) |
-| Instrument recall / precision | 41.2% / 49.7% (42.1 / 51.4) | 74.2% / 93.7% (51.4 / 63.6) | 78.8% / 98.0% (56.4 / 70.1) |
-| Density bin exact / within 1 | 28.1% / 71.9% (22.0 / 58.2) | 42.4% / 86.4% (25.4 / 66.6) | 39.0% / 89.8% (22.3 / 62.6) |
-| Mean beats generated | n/a | 136.1 | 184.3 |
-| Mean tracks | n/a | 3.0 | 3.1 |
+| | LM 2 | LM 3 | LM 4 | LM 4B |
+|---|---|---|---|---|
+| Parameters | 17.7M | 18.2M | 43.1M | 43.1M |
+| Layers / heads / d_model | 8 / 6 / 384 | 8 / 6 / 384 | 12 / 8 / 512 | 12 / 8 / 512 |
+| Vocabulary | 8,192 | 8,256 (8,192 + 64 control) | 8,256 (8,192 + 64 control) | 8,256 (8,192 + 64 control) |
+| Context | 1,024 | 2,048 | 2,048 | 2,048 |
+| Start | from scratch | fine-tuned from LM 2 | from scratch | fine-tuned from LM 4 (step 136,738) |
+| Training songs | Lakh (count not recorded) | 170,570 (Lakh dedupe v1) | 402,807 (Lakh dedupe v2 + GigaMIDI) | 311,249 single-tempo songs of LM 4's 402,807 |
+| Training tokens | 1.24B | 1.24B | 2.99B | 2.99B + 0.131B |
+| Val loss, published protocol | n/a | 1.1129 (ppl 3.04) | 1.0987 (ppl 3.00) | 1.0998 (ppl 3.00) |
+| Val loss, own held-out pass | 1.3055 (ppl 3.69) | n/a | n/a | n/a |
+| Val loss, same 1,024-token windows, no prefix | 1.2730 | 2.0726 | 1.4388 | n/a |
+| Decoded | 57 of 60 | 98.3% | 98.3% | 100% |
+| Tempo within 10% | 17.5% (chance 19.0%) | 55.9% (chance 21.0%) | 52.5% (chance 20.6%) | 66.7% (100% after tempo lock) |
+| Exact key | 1.8% (4.4%) | 37.3% (3.5%) | 64.4% (4.2%) | 61.7% |
+| Key allowing relative major/minor | 7.0% (7.6%) | 40.7% (6.5%) | 71.2% (8.2%) | 63.3% |
+| All requested instruments present | 5.3% (6.7%) | 42.4% (5.5%) | 50.8% (6.8%) | 50.0% |
+| Instrument recall / precision | 41.2% / 49.7% (42.1 / 51.4) | 74.2% / 93.7% (51.4 / 63.6) | 78.8% / 98.0% (56.4 / 70.1) | 81.8% / 98.8% |
+| Density bin exact / within 1 | 28.1% / 71.9% (22.0 / 58.2) | 42.4% / 86.4% (25.4 / 66.6) | 39.0% / 89.8% (22.3 / 62.6) | 41.7% / 95.0% |
+| Mean beats generated | n/a | 136.1 | 184.3 | 158.5 |
+| Mean tracks | n/a | 3.0 | 3.1 | 3.0 |
+
+LM 4B uses the same 60 requests as LM 4, so the chance levels carry over approximately; they were not re-computed
+for its outputs.
 
 **New (2026-12-07), the LM 2 column and the numbers in brackets.** LM 2 has no control tokens, so it cannot read a
 request. Its column is a null baseline: LM 2 was run through the same protocol (`eval/lm2_control_null.py`: the same
@@ -58,7 +62,9 @@ which is the check that the harness does not leak the request. Sources: `eval/lm
 `eval/shuffle_null_results.json`, `LM3/results/`, `LM4/results/`.
 
 Short version: LM 4 is much better at key (64.4% against 37.3% exact) and instruments, slightly worse at tempo
-(52.5% against 55.9% within 10%) and at exact density, and writes longer pieces at the same token budget.
+(52.5% against 55.9% within 10%) and at exact density, and writes longer pieces at the same token budget. LM 4B (LM 4
+plus a tempo-stratified fine-tune and a tempo lock) lifts tempo within 10% to 66.7% from the model alone (100%
+locked) at the cost of some key following; see `LM4B/README.md`.
 
 ## Tempo: why the bigger model did not help (new, 2026-12-07)
 
