@@ -1,0 +1,17 @@
+{
+  "vocab": 8256,
+  "block": 2048,
+  "n_layer": 12,
+  "n_head": 8,
+  "n_embd": 512,
+  "dropout": 0.0,
+  "architecture": "decoder-only GPT, tied embeddings, control-prefix conditioned (LM 4)",
+  "eot": 2,
+  "ctrl_end": 8254,
+  "base_vocab": 8192,
+  "step": 2000,
+  "val_loss_at_save": 1.1724,
+  "init": "LM 4 final checkpoint (step 136738), tempo-stratified fine-tune",
+  "tokenizer": "MidiTok REMI + BPE (tokenizer.json)",
+  "val_loss_best_during_finetune": 0.9367
+}

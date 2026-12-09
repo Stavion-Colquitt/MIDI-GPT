@@ -1,4 +1,4 @@
-# MIDI GPT: LM 2, LM 3 and LM 4
+# MIDI GPT: LM 2, LM 3, LM 4 and LM 4B
 
 > AI-assisted with Claude; creative and technical decisions are Stavion's.
 
@@ -15,6 +15,7 @@ Weights live on Hugging Face, not in this repo:
 | LM 2 | [Stavion-Colquitt/MIDI-GPT-LM2](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM2) | MIT |
 | LM 3 | [Stavion-Colquitt/MIDI-GPT-LM3](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM3) | MIT |
 | LM 4 | [Stavion-Colquitt/MIDI-GPT-LM4](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM4) | CC BY-NC 4.0 |
+| LM 4B | [Stavion-Colquitt/MIDI-GPT-LM4B](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM4B) | CC BY-NC 4.0 |
 
 Licences: **code is MIT** (see `LICENSE`). **LM 4 weights are CC BY-NC 4.0** because its training data includes
 GigaMIDI, which is non-commercial; LM 2 and LM 3 weights are MIT. The Lakh MIDI Dataset credit applies to all three.
@@ -83,12 +84,16 @@ so the fix is probably not more parameters or more data. Three candidate fixes a
 `COMPARISON_LM2_LM3_LM4.md` (a loss on the tempo itself, finer or two-part tempo conditioning, tempo-balanced data
 sampling). None of them has been run yet.
 
+Update (2026-12-09): the 121.3 BPM pile-up is partly MidiTok's decoder default (121.29 BPM) when the model emits no
+Tempo token; see LM4B/README.md.
+
 ## Repo layout
 
 ```
 LM2/   code, model card, results for LM 2 (from scratch, 1,024 context, unconditional)
 LM3/   code, model card, results for LM 3 (fine-tuned from LM 2, control prefix)
 LM4/   code, model card, results for LM 4 (43.1M, Lakh + GigaMIDI)
+LM4B/  LM 4 plus a tempo-stratified fine-tune and a tempo-lock post-process (tempo within 10%: 52.5% -> 66.7%, 100% locked)
 eval/  protocol check, three-way validation loss, LM 2 null-control run, shuffled-request null, tempo analysis
        and tempo probe scripts + their JSON output
 docs/  the original combined LM 2 + LM 3 README, kept as history; NULL_BASELINE_AND_TEMPO.md (LM 2 control and
