@@ -166,6 +166,8 @@ before releasing it.
 
 ## Chance level and tempo (new, 2026-12-07)
 
+> **Correction (2026-12-09).** The pile-up at 121.3 BPM described here is partly not the model's choice. When the model emits no Tempo token, MidiTok's decoder inserts its default of 121.29 BPM. In the failing cases we diagnosed (5 requests) the model had emitted no tempo token. We did not check every file. See [LM 4B](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM4B), which also fixes the tempo in the file after generation.
+
 **How much of this is above chance.** The same 59 decoded files re-scored 200 times against shuffled requests
 (`eval/shuffle_null.py`, same scoring code, no new generation): tempo within 10% is 52.5% real against a chance level
 of 20.6% (sd 4.6), exact key 64.4% against 4.2%, all requested instruments present 50.8% against 6.8%, density within
