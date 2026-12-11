@@ -1,8 +1,8 @@
-# MIDI GPT: LM 2, LM 3, LM 4 and LM 4B
+# MIDI GPT: LM 2, LM 3, LM 4, LM 4B and LM 5
 
 > AI-assisted with Claude; creative and technical decisions are Stavion's.
 
-Four decoder-only GPTs (LM 4B is LM 4 plus a short fine-tune) trained from scratch (LM 3 is fine-tuned from LM 2)
+Decoder-only GPTs (LM 4B is LM 4 plus a short fine-tune; LM 5 is a pair, A and B, in a new 4-bar-block format) trained from scratch (LM 3 is fine-tuned from LM 2)
 on symbolic MIDI for my "instrumental
 maker" project. Every track of a song goes into one token stream (MidiTok REMI + BPE, instrument tokens say who
 plays), so the models learn whole arrangements: drums, bass, guitars, keys, strings. **LM 2** writes MIDI from
