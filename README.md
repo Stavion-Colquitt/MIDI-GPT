@@ -31,27 +31,29 @@ Full detail, per-column source files and caveats: [`COMPARISON_LM2_LM3_LM4.md`](
 LM 3 and LM 4 were scored with the same protocol (60 seeded requests, 1,536 tokens, temperature 0.9, top_k 50,
 block 2,048). LM 2 has no control tokens, so it has no control metrics.
 
-| | LM 2 | LM 3 | LM 4 | LM 4B |
-|---|---|---|---|---|
-| Parameters | 17.7M | 18.2M | 43.1M | 43.1M |
-| Layers / heads / d_model | 8 / 6 / 384 | 8 / 6 / 384 | 12 / 8 / 512 | 12 / 8 / 512 |
-| Vocabulary | 8,192 | 8,256 (8,192 + 64 control) | 8,256 (8,192 + 64 control) | 8,256 (8,192 + 64 control) |
-| Context | 1,024 | 2,048 | 2,048 | 2,048 |
-| Start | from scratch | fine-tuned from LM 2 | from scratch | fine-tuned from LM 4 (step 136,738) |
-| Training songs | Lakh (count not recorded) | 170,570 (Lakh dedupe v1) | 402,807 (Lakh dedupe v2 + GigaMIDI) | 311,249 single-tempo songs of LM 4's 402,807 |
-| Training tokens | 1.24B | 1.24B | 2.99B | 2.99B + 0.131B |
-| Val loss, published protocol | n/a | 1.1129 (ppl 3.04) | 1.0987 (ppl 3.00) | 1.0998 (ppl 3.00) |
-| Val loss, own held-out pass | 1.3055 (ppl 3.69) | n/a | n/a | n/a |
-| Val loss, same 1,024-token windows, no prefix | 1.2730 | 2.0726 | 1.4388 | n/a |
-| Decoded | 57 of 60 | 98.3% | 98.3% | 100% |
-| Tempo within 10% | 17.5% (chance 19.0%) | 55.9% (chance 21.0%) | 52.5% (chance 20.6%) | 66.7% (100% after tempo lock) |
-| Exact key | 1.8% (4.4%) | 37.3% (3.5%) | 64.4% (4.2%) | 61.7% |
-| Key allowing relative major/minor | 7.0% (7.6%) | 40.7% (6.5%) | 71.2% (8.2%) | 63.3% |
-| All requested instruments present | 5.3% (6.7%) | 42.4% (5.5%) | 50.8% (6.8%) | 50.0% |
-| Instrument recall / precision | 41.2% / 49.7% (42.1 / 51.4) | 74.2% / 93.7% (51.4 / 63.6) | 78.8% / 98.0% (56.4 / 70.1) | 81.8% / 98.8% |
-| Density bin exact / within 1 | 28.1% / 71.9% (22.0 / 58.2) | 42.4% / 86.4% (25.4 / 66.6) | 39.0% / 89.8% (22.3 / 62.6) | 41.7% / 95.0% |
-| Mean beats generated | n/a | 136.1 | 184.3 | 158.5 |
-| Mean tracks | n/a | 3.0 | 3.1 | 3.0 |
+| | LM 2 | LM 3 | LM 4 | LM 4B | LM 5 A | LM 5 B |
+|---|---|---|---|---|---|---|
+| Parameters | 17.7M | 18.2M | 43.1M | 43.1M | 43.1M | 43.1M |
+| Layers / heads / d_model | 8 / 6 / 384 | 8 / 6 / 384 | 12 / 8 / 512 | 12 / 8 / 512 | 12 / 8 / 512 | 12 / 8 / 512 |
+| Vocabulary | 8,192 | 8,256 (8,192 + 64 control) | 8,256 (8,192 + 64 control) | 8,256 (8,192 + 64 control) | 8,302 (8,192 + 110 control) | 8,302 (8,192 + 110 control) |
+| Context | 1,024 | 2,048 | 2,048 | 2,048 | 2,048 | 2,048 |
+| Start | from scratch | fine-tuned from LM 2 | from scratch | fine-tuned from LM 4 (step 136,738) | from scratch | from scratch |
+| Training songs | Lakh (count not recorded) | 170,570 (Lakh dedupe v1) | 402,807 (Lakh dedupe v2 + GigaMIDI) | 311,249 single-tempo songs of LM 4's 402,807 | 52,132 (Lakh 26,746 + GigaMIDI 25,386, at least 4 parts) | 52,132 (same) |
+| Training tokens | 1.24B | 1.24B | 2.99B | 2.99B + 0.131B | 0.82B (50,000 steps, about 1 pass) | 0.82B (same) |
+| Val loss, published protocol | n/a | 1.1129 (ppl 3.04) | 1.0987 (ppl 3.00) | 1.0998 (ppl 3.00) | n/a (new token format) | n/a (new token format) |
+| Val loss, own held-out pass | 1.3055 (ppl 3.69) | n/a | n/a | n/a | 0.5042 (own format; not comparable) | 0.5020 (own format; not comparable) |
+| Val loss, same 1,024-token windows, no prefix | 1.2730 | 2.0726 | 1.4388 | n/a | n/a | n/a |
+| Decoded | 57 of 60 | 98.3% | 98.3% | 100% | 40 of 40 files | 40 of 40 files |
+| Tempo within 10% | 17.5% (chance 19.0%) | 55.9% (chance 21.0%) | 52.5% (chance 20.6%) | 66.7% (100% after tempo lock) | 100% (set by the tempo token, not learned) | 100% (same) |
+| Exact key | 1.8% (4.4%) | 37.3% (3.5%) | 64.4% (4.2%) | 61.7% | n/a (88.1% of notes in the requested key) | n/a (92.6% of notes in the requested key) |
+| Key allowing relative major/minor | 7.0% (7.6%) | 40.7% (6.5%) | 71.2% (8.2%) | 63.3% | n/a | n/a |
+| All requested instruments present | 5.3% (6.7%) | 42.4% (5.5%) | 50.8% (6.8%) | 50.0% | n/a (instruments assigned after writing) | 54% (families asked for are all present) |
+| Instrument recall / precision | 41.2% / 49.7% (42.1 / 51.4) | 74.2% / 93.7% (51.4 / 63.6) | 78.8% / 98.0% (56.4 / 70.1) | 81.8% / 98.8% | n/a | n/a |
+| Density bin exact / within 1 | 28.1% / 71.9% (22.0 / 58.2) | 42.4% / 86.4% (25.4 / 66.6) | 39.0% / 89.8% (22.3 / 62.6) | 41.7% / 95.0% | not scored | not scored |
+| Mean beats generated | n/a | 136.1 | 184.3 | 158.5 | 51.6 (4-block window) | 53.7 (4-block window) |
+| Mean tracks | n/a | 3.0 | 3.1 | 3.0 | 3.3 | 3.12 |
+
+**LM 5 columns (new, 2026-12-11).** LM 5 A and B read a different request (tempo, time signature, key, density and one role, or role plus instrument family, per part) in a 4-block token format, so most control rows do not apply. They were scored on 40 seeded requests of their own (3 to 5 instrument families, no drums, up to 4 blocks in the 2,048-token window, temperature 0.9, top_k 50, constrained sampling: no end token, no empty blocks), so these two columns are not on the same protocol as the first four. Tempo is 100% only because the tempo token is written straight into the MIDI. Free-sampling numbers, the other settings and caveats: `LM5/README.md`.
 
 LM 4B uses the same 60 requests as LM 4, so the chance levels carry over approximately; they were not re-computed
 for its outputs.
@@ -69,6 +71,35 @@ Short version: LM 4 is much better at key (64.4% against 37.3% exact) and instru
 (52.5% against 55.9% within 10%) and at exact density, and writes longer pieces at the same token budget. LM 4B (LM 4
 plus a tempo-stratified fine-tune and a tempo lock) lifts tempo within 10% to 66.7% from the model alone (100%
 locked) at the cost of some key following; see `LM4B/README.md`.
+
+## Musical data: real songs against every model (new, 2026-12-11)
+
+| metric | real songs | LM 4 | LM 4B | LM 5 A | LM 5 B |
+|---|---|---|---|---|---|
+| tracks written per file (non-empty) | 9.0 | 3.0 | 3.0 | 3.3 | 3.1 |
+| notes per beat | 12.4 | 7.1 | 10.3 | 4.9 | 4.4 |
+| notes out of instrument range | 0.021 | 0.040 | 0.035 | 0.000 | 0.029 |
+| files with a melody part | 0.93 | 0.30 | 0.43 | 0.82 | 0.70 |
+| files with a bass part | 0.82 | 0.80 | 0.73 | 0.26 | 0.38 |
+| files with a chord part | 0.45 | 0.41 | 0.45 | 0.28 | 0.33 |
+| files with bass + chord + melody | 0.377 | 0.034 | 0.100 | 0.051 | 0.075 |
+| dissonant pair share (lower is cleaner) | 0.080 | 0.070 | 0.096 | 0.082 | 0.084 |
+| key fit, mean track | 0.901 | 0.950 | 0.933 | 0.927 | 0.949 |
+| key fit, worst track | 0.763 | 0.925 | 0.894 | 0.866 | 0.879 |
+| key fit, pooled | 0.910 | 0.949 | 0.941 | 0.922 | 0.965 |
+| bass on chord (few files: LM 5 A 2, B 5) | 0.831 | 0.865 | 0.708 | 1.000 | 0.383 |
+| onset alignment between parts | 0.513 | 0.776 | 0.798 | 0.816 | 0.736 |
+
+Musical data, same scoring code for every column (`lm5_metrics.py`; means over files). Real songs are 300 held-out
+validation songs (150 Lakh, 150 GigaMIDI, at least 3 non-empty tracks); LM 4 and LM 4B are the 60 locked outputs of the
+60-request run; LM 5 A and B are the 40 constrained-sampling outputs (39 to 40 scored). **Read with care:** the sets are
+not alike. LM 4 and LM 4B files are short 8-bar, 4-part requests; LM 5 files are up to 4 blocks (16 bars) inside a
+2,048-token window with **no drums requested**, and real songs are whole songs with about 9 tracks, so counts
+(tracks, notes per beat) are not comparable and only shares and per-note metrics are. Bass on chord needs both a bass and
+a chord track in the file, so it rests on 2 (A) and 5 (B) files and is close to meaningless for LM 5. Onset alignment
+of real songs is 0.51; higher means the parts sit on one grid more than a human arrangement does.
+
+Sources: `LM5/results/`, `eval/` baselines.
 
 ## Tempo: why the bigger model did not help (new, 2026-12-07)
 

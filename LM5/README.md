@@ -40,6 +40,33 @@ The six-column table (with a "no end token" setting) is in `results/lm5_report_t
 - One seed per request, no listening test, lead labels in the training data were automatic.
 - Neither model clearly wins: B follows the key better and writes the instruments you ask for; A writes slightly more and stays in range. Differences of a few points are within noise.
 
+## Musical data against real songs and LM 4 / LM 4B
+
+| metric | real songs | LM 4 | LM 4B | LM 5 A | LM 5 B |
+|---|---|---|---|---|---|
+| tracks written per file (non-empty) | 9.0 | 3.0 | 3.0 | 3.3 | 3.1 |
+| notes per beat | 12.4 | 7.1 | 10.3 | 4.9 | 4.4 |
+| notes out of instrument range | 0.021 | 0.040 | 0.035 | 0.000 | 0.029 |
+| files with a melody part | 0.93 | 0.30 | 0.43 | 0.82 | 0.70 |
+| files with a bass part | 0.82 | 0.80 | 0.73 | 0.26 | 0.38 |
+| files with a chord part | 0.45 | 0.41 | 0.45 | 0.28 | 0.33 |
+| files with bass + chord + melody | 0.377 | 0.034 | 0.100 | 0.051 | 0.075 |
+| dissonant pair share (lower is cleaner) | 0.080 | 0.070 | 0.096 | 0.082 | 0.084 |
+| key fit, mean track | 0.901 | 0.950 | 0.933 | 0.927 | 0.949 |
+| key fit, worst track | 0.763 | 0.925 | 0.894 | 0.866 | 0.879 |
+| key fit, pooled | 0.910 | 0.949 | 0.941 | 0.922 | 0.965 |
+| bass on chord (few files: LM 5 A 2, B 5) | 0.831 | 0.865 | 0.708 | 1.000 | 0.383 |
+| onset alignment between parts | 0.513 | 0.776 | 0.798 | 0.816 | 0.736 |
+
+Musical data, same scoring code for every column (`lm5_metrics.py`; means over files). Real songs are 300 held-out
+validation songs (150 Lakh, 150 GigaMIDI, at least 3 non-empty tracks); LM 4 and LM 4B are the 60 locked outputs of the
+60-request run; LM 5 A and B are the 40 constrained-sampling outputs (39 to 40 scored). **Read with care:** the sets are
+not alike. LM 4 and LM 4B files are short 8-bar, 4-part requests; LM 5 files are up to 4 blocks (16 bars) inside a
+2,048-token window with **no drums requested**, and real songs are whole songs with about 9 tracks, so counts
+(tracks, notes per beat) are not comparable and only shares and per-note metrics are. Bass on chord needs both a bass and
+a chord track in the file, so it rests on 2 (A) and 5 (B) files and is close to meaningless for LM 5. Onset alignment
+of real songs is 0.51; higher means the parts sit on one grid more than a human arrangement does.
+
 ## Files
 
 | | |

@@ -244,3 +244,7 @@ run (LM 3 to LM 4) and tempo following did not improve.
 **Scale did not change tempo following: LM 4 has 2.4x the parameters and about 2.4x the training data of LM 3 and
 scored 52.5% against 55.9% on tempo within 10%, both far above the 21% chance level. The problem is in how tempo is
 conditioned and trained on, not in model size or data volume.**
+
+## 10. LM 5 A and B and the musical metrics [NEW, 2026-12-11]
+
+The LM 5 columns and the musical-data table (real songs, LM 4, LM 4B, LM 5 A, LM 5 B) are in the main `README.md`; the LM 5 evaluation (free, no-end-token and constrained sampling) is in `LM5/README.md` and `LM5/results/`. LM 5 uses its own request format and 40-request protocol, so it is not scored on sections 4 to 8 above.
