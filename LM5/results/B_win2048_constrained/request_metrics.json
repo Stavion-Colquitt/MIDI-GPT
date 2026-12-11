@@ -1,0 +1,1232 @@
+{
+ "summary": {
+  "n_requests": 39,
+  "mean_parts_asked": 3.8974358974358974,
+  "mean_parts_written": 3.1025641025641026,
+  "share_parts_exact": 0.5384615384615384,
+  "share_all_families_present": 0.5384615384615384,
+  "share_tempo_within_10pct": 1.0,
+  "mean_in_key_scale_share": 0.9261682061429111,
+  "mean_tonic_share": 0.2650733083182987,
+  "mean_notes": 216.0,
+  "n_requests_denominator": 39,
+  "n_failed_decodes": 1,
+  "failed_decodes": [
+   {
+    "id": 1,
+    "tag": "req01_s1001_87.419_12-8_5p",
+    "error": "KeyError: 'none'"
+   }
+  ],
+  "script": "lm5_eval_gen.py",
+  "variant": "B",
+  "ckpt": "checkpoints_lm5_B_base\\best.pt",
+  "seed": 4242,
+  "n_blocks": 4,
+  "top_k": 50,
+  "temperature": 0.9,
+  "device": "cuda",
+  "dry_run": false,
+  "family_pool": {
+   "Guitar": 7015,
+   "Piano": 5485,
+   "Bass": 4600,
+   "Ensemble": 4515,
+   "Brass": 2693,
+   "Reed": 2547,
+   "Strings": 1919,
+   "Pipe": 1832,
+   "Organ": 1203,
+   "SynthLead": 990,
+   "ChromPerc": 802,
+   "SynthPad": 627,
+   "Ethnic": 311,
+   "SynthFX": 282,
+   "Percussive": 166,
+   "SFX": 55
+  },
+  "min_songs": 50
+ },
+ "requests": [
+  {
+   "id": 0,
+   "midi": "lm5_eval_B_win2048_constrained\\req00_s1000_121.29_6-8_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 3,
+   "parts_delta": -1,
+   "families_asked": [
+    "Brass",
+    "Guitar",
+    "Strings",
+    "SynthLead"
+   ],
+   "families_written": [
+    "SynthLead",
+    "Guitar",
+    "Strings"
+   ],
+   "families_missing": [
+    "Brass"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 121.29,
+   "tempo_written": 121.29004087474378,
+   "tempo_within_10pct": true,
+   "key_asked": "Ab major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.30043859649122806,
+   "n_notes": 456,
+   "tokens": 1639,
+   "seed": 1000
+  },
+  {
+   "id": 2,
+   "midi": "lm5_eval_B_win2048_constrained\\req02_s1002_87.419_3-4_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 4,
+   "parts_delta": 0,
+   "families_asked": [
+    "Bass",
+    "Ensemble",
+    "Guitar",
+    "Organ"
+   ],
+   "families_written": [
+    "Guitar",
+    "Bass",
+    "Ensemble",
+    "Organ"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 87.419,
+   "tempo_written": 87.41895534348365,
+   "tempo_within_10pct": true,
+   "key_asked": "Bb major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.171875,
+   "n_notes": 128,
+   "tokens": 552,
+   "seed": 1002
+  },
+  {
+   "id": 3,
+   "midi": "lm5_eval_B_win2048_constrained\\req03_s1003_141.613_other_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 2,
+   "parts_delta": -1,
+   "families_asked": [
+    "Pipe",
+    "SynthFX",
+    "SynthPad"
+   ],
+   "families_written": [
+    "Pipe",
+    "SynthPad"
+   ],
+   "families_missing": [
+    "SynthFX"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 141.613,
+   "tempo_written": 141.61297174821215,
+   "tempo_within_10pct": true,
+   "key_asked": "Ab minor",
+   "in_key_scale_share": 0.9629629629629629,
+   "tonic_share": 0.2222222222222222,
+   "n_notes": 27,
+   "tokens": 225,
+   "seed": 1003
+  },
+  {
+   "id": 4,
+   "midi": "lm5_eval_B_win2048_constrained\\req04_s1004_73.871_6-8_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 4,
+   "parts_delta": 0,
+   "families_asked": [
+    "Brass",
+    "Percussive",
+    "Piano",
+    "Reed"
+   ],
+   "families_written": [
+    "Reed",
+    "Piano",
+    "Brass",
+    "Percussive"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 73.871,
+   "tempo_written": 73.87097449358369,
+   "tempo_within_10pct": true,
+   "key_asked": "F major",
+   "in_key_scale_share": 0.9372549019607843,
+   "tonic_share": 0.3215686274509804,
+   "n_notes": 255,
+   "tokens": 1058,
+   "seed": 1004
+  },
+  {
+   "id": 5,
+   "midi": "lm5_eval_B_win2048_constrained\\req05_s1005_107.742_other_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 4,
+   "parts_delta": 0,
+   "families_asked": [
+    "Strings",
+    "SynthFX",
+    "SynthLead",
+    "SynthPad"
+   ],
+   "families_written": [
+    "SynthLead",
+    "Strings",
+    "SynthPad",
+    "SynthFX"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 107.742,
+   "tempo_written": 107.74197950747549,
+   "tempo_within_10pct": true,
+   "key_asked": "A major",
+   "in_key_scale_share": 0.96,
+   "tonic_share": 0.085,
+   "n_notes": 200,
+   "tokens": 818,
+   "seed": 1005
+  },
+  {
+   "id": 6,
+   "midi": "lm5_eval_B_win2048_constrained\\req06_s1006_168.71_other_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 3,
+   "parts_delta": -1,
+   "families_asked": [
+    "Brass",
+    "Piano",
+    "Pipe",
+    "SFX"
+   ],
+   "families_written": [
+    "Pipe",
+    "Brass",
+    "SFX"
+   ],
+   "families_missing": [
+    "Piano"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 168.71,
+   "tempo_written": 168.70993139129456,
+   "tempo_within_10pct": true,
+   "key_asked": "Eb minor",
+   "in_key_scale_share": 0.981941309255079,
+   "tonic_share": 0.5011286681715575,
+   "n_notes": 443,
+   "tokens": 1752,
+   "seed": 1006
+  },
+  {
+   "id": 7,
+   "midi": "lm5_eval_B_win2048_constrained\\req07_s1007_128.065_6-8_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "Brass",
+    "Percussive",
+    "Reed"
+   ],
+   "families_written": [
+    "Reed",
+    "Brass",
+    "Percussive"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 128.065,
+   "tempo_written": 128.06502288095075,
+   "tempo_within_10pct": true,
+   "key_asked": "D major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.225,
+   "n_notes": 80,
+   "tokens": 394,
+   "seed": 1007
+  },
+  {
+   "id": 8,
+   "midi": "lm5_eval_B_win2048_constrained\\req08_s1008_128.065_3-4_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 3,
+   "parts_delta": -2,
+   "families_asked": [
+    "ChromPerc",
+    "Ethnic",
+    "Pipe",
+    "Strings",
+    "SynthFX"
+   ],
+   "families_written": [
+    "Pipe",
+    "ChromPerc",
+    "Ethnic"
+   ],
+   "families_missing": [
+    "Strings",
+    "SynthFX"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 128.065,
+   "tempo_written": 128.06502288095075,
+   "tempo_within_10pct": true,
+   "key_asked": "Eb minor",
+   "in_key_scale_share": 0.96,
+   "tonic_share": 0.344,
+   "n_notes": 125,
+   "tokens": 560,
+   "seed": 1008
+  },
+  {
+   "id": 9,
+   "midi": "lm5_eval_B_win2048_constrained\\req09_s1009_121.29_3-4_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 2,
+   "parts_delta": -1,
+   "families_asked": [
+    "Organ",
+    "Percussive",
+    "Strings"
+   ],
+   "families_written": [
+    "Organ",
+    "Percussive"
+   ],
+   "families_missing": [
+    "Strings"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 121.29,
+   "tempo_written": 121.29004087474378,
+   "tempo_within_10pct": true,
+   "key_asked": "G major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.14705882352941177,
+   "n_notes": 34,
+   "tokens": 158,
+   "seed": 1009
+  },
+  {
+   "id": 10,
+   "midi": "lm5_eval_B_win2048_constrained\\req10_s1010_168.71_4-4_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 3,
+   "parts_delta": -2,
+   "families_asked": [
+    "Brass",
+    "Organ",
+    "Piano",
+    "SFX",
+    "Strings"
+   ],
+   "families_written": [
+    "Piano",
+    "Organ",
+    "SFX"
+   ],
+   "families_missing": [
+    "Brass",
+    "Strings"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 168.71,
+   "tempo_written": 168.70993139129456,
+   "tempo_within_10pct": true,
+   "key_asked": "F minor",
+   "in_key_scale_share": 0.9512195121951219,
+   "tonic_share": 0.18292682926829268,
+   "n_notes": 82,
+   "tokens": 366,
+   "seed": 1010
+  },
+  {
+   "id": 11,
+   "midi": "lm5_eval_B_win2048_constrained\\req11_s1011_73.871_other_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "Guitar",
+    "SynthFX",
+    "SynthPad"
+   ],
+   "families_written": [
+    "Guitar",
+    "SynthPad",
+    "SynthFX"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 73.871,
+   "tempo_written": 73.87097449358369,
+   "tempo_within_10pct": true,
+   "key_asked": "F minor",
+   "in_key_scale_share": 0.8773584905660378,
+   "tonic_share": 0.10849056603773585,
+   "n_notes": 212,
+   "tokens": 1008,
+   "seed": 1011
+  },
+  {
+   "id": 12,
+   "midi": "lm5_eval_B_win2048_constrained\\req12_s1012_134.839_3-4_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 5,
+   "parts_delta": 0,
+   "families_asked": [
+    "Brass",
+    "Ethnic",
+    "SFX",
+    "Strings",
+    "SynthPad"
+   ],
+   "families_written": [
+    "Brass",
+    "Strings",
+    "SynthPad",
+    "Ethnic",
+    "SFX"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 134.839,
+   "tempo_written": 134.83903590089332,
+   "tempo_within_10pct": true,
+   "key_asked": "C# minor",
+   "in_key_scale_share": 0.8035190615835777,
+   "tonic_share": 0.3724340175953079,
+   "n_notes": 341,
+   "tokens": 1402,
+   "seed": 1012
+  },
+  {
+   "id": 13,
+   "midi": "lm5_eval_B_win2048_constrained\\req13_s1013_121.29_12-8_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "Ethnic",
+    "Reed",
+    "SynthFX"
+   ],
+   "families_written": [
+    "Reed",
+    "Ethnic",
+    "SynthFX"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 121.29,
+   "tempo_written": 121.29004087474378,
+   "tempo_within_10pct": true,
+   "key_asked": "C major",
+   "in_key_scale_share": 0.8075471698113208,
+   "tonic_share": 0.13962264150943396,
+   "n_notes": 265,
+   "tokens": 2048,
+   "seed": 1013
+  },
+  {
+   "id": 14,
+   "midi": "lm5_eval_B_win2048_constrained\\req14_s1014_148.387_3-4_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 4,
+   "parts_delta": 0,
+   "families_asked": [
+    "Ensemble",
+    "Ethnic",
+    "Pipe",
+    "SynthFX"
+   ],
+   "families_written": [
+    "Pipe",
+    "Ensemble",
+    "Ethnic",
+    "SynthFX"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 148.387,
+   "tempo_written": 148.38703295181378,
+   "tempo_within_10pct": true,
+   "key_asked": "D minor",
+   "in_key_scale_share": 0.9953917050691244,
+   "tonic_share": 0.1889400921658986,
+   "n_notes": 217,
+   "tokens": 965,
+   "seed": 1014
+  },
+  {
+   "id": 15,
+   "midi": "lm5_eval_B_win2048_constrained\\req15_s1015_87.419_4-4_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 2,
+   "parts_delta": -3,
+   "families_asked": [
+    "Organ",
+    "Piano",
+    "SynthFX",
+    "SynthLead",
+    "SynthPad"
+   ],
+   "families_written": [
+    "Organ",
+    "Piano"
+   ],
+   "families_missing": [
+    "SynthFX",
+    "SynthLead",
+    "SynthPad"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 87.419,
+   "tempo_written": 87.41895534348365,
+   "tempo_within_10pct": true,
+   "key_asked": "C major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.5,
+   "n_notes": 88,
+   "tokens": 350,
+   "seed": 1015
+  },
+  {
+   "id": 16,
+   "midi": "lm5_eval_B_win2048_constrained\\req16_s1016_100.968_6-8_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "Bass",
+    "Ensemble",
+    "Percussive"
+   ],
+   "families_written": [
+    "Ensemble",
+    "Bass",
+    "Percussive"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 100.968,
+   "tempo_written": 100.96794604272964,
+   "tempo_within_10pct": true,
+   "key_asked": "B major",
+   "in_key_scale_share": 0.9978448275862069,
+   "tonic_share": 0.8857758620689655,
+   "n_notes": 464,
+   "tokens": 2048,
+   "seed": 1016
+  },
+  {
+   "id": 17,
+   "midi": "lm5_eval_B_win2048_constrained\\req17_s1017_148.387_4-4_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 4,
+   "parts_delta": 0,
+   "families_asked": [
+    "Ensemble",
+    "Pipe",
+    "SFX",
+    "SynthFX"
+   ],
+   "families_written": [
+    "Pipe",
+    "Ensemble",
+    "SFX",
+    "SynthFX"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 148.387,
+   "tempo_written": 148.38703295181378,
+   "tempo_within_10pct": true,
+   "key_asked": "A major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.5,
+   "n_notes": 384,
+   "tokens": 1610,
+   "seed": 1017
+  },
+  {
+   "id": 18,
+   "midi": "lm5_eval_B_win2048_constrained\\req18_s1018_155.161_3-4_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "Piano",
+    "SynthFX",
+    "SynthPad"
+   ],
+   "families_written": [
+    "Piano",
+    "SynthPad",
+    "SynthFX"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 155.161,
+   "tempo_written": 155.16104423382768,
+   "tempo_within_10pct": true,
+   "key_asked": "A minor",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.5193798449612403,
+   "n_notes": 129,
+   "tokens": 560,
+   "seed": 1018
+  },
+  {
+   "id": 19,
+   "midi": "lm5_eval_B_win2048_constrained\\req19_s1019_80.645_12-8_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 5,
+   "parts_delta": 0,
+   "families_asked": [
+    "Bass",
+    "Brass",
+    "ChromPerc",
+    "Percussive",
+    "Piano"
+   ],
+   "families_written": [
+    "Piano",
+    "Bass",
+    "Brass",
+    "ChromPerc",
+    "Percussive"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 80.645,
+   "tempo_written": 80.64505289643428,
+   "tempo_within_10pct": true,
+   "key_asked": "B major",
+   "in_key_scale_share": 0.5384615384615384,
+   "tonic_share": 0.08653846153846154,
+   "n_notes": 208,
+   "tokens": 980,
+   "seed": 1019
+  },
+  {
+   "id": 20,
+   "midi": "lm5_eval_B_win2048_constrained\\req20_s1020_100.968_2-4_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 1,
+   "parts_delta": -2,
+   "families_asked": [
+    "Bass",
+    "Percussive",
+    "SynthFX"
+   ],
+   "families_written": [
+    "Percussive"
+   ],
+   "families_missing": [
+    "Bass",
+    "SynthFX"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 100.968,
+   "tempo_written": 100.96794604272964,
+   "tempo_within_10pct": true,
+   "key_asked": "F# major",
+   "in_key_scale_share": 0.75,
+   "tonic_share": 0.1956521739130435,
+   "n_notes": 92,
+   "tokens": 456,
+   "seed": 1020
+  },
+  {
+   "id": 21,
+   "midi": "lm5_eval_B_win2048_constrained\\req21_s1021_128.065_2-4_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 3,
+   "parts_delta": -2,
+   "families_asked": [
+    "Ensemble",
+    "Organ",
+    "Reed",
+    "SynthFX",
+    "SynthLead"
+   ],
+   "families_written": [
+    "SynthLead",
+    "Ensemble",
+    "Organ"
+   ],
+   "families_missing": [
+    "Reed",
+    "SynthFX"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 128.065,
+   "tempo_written": 128.06502288095075,
+   "tempo_within_10pct": true,
+   "key_asked": "E major",
+   "in_key_scale_share": 0.9949494949494949,
+   "tonic_share": 0.5,
+   "n_notes": 198,
+   "tokens": 794,
+   "seed": 1021
+  },
+  {
+   "id": 22,
+   "midi": "lm5_eval_B_win2048_constrained\\req22_s1022_100.968_12-8_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 2,
+   "parts_delta": -1,
+   "families_asked": [
+    "Ensemble",
+    "SFX",
+    "SynthFX"
+   ],
+   "families_written": [
+    "Ensemble",
+    "SFX"
+   ],
+   "families_missing": [
+    "SynthFX"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 100.968,
+   "tempo_written": 100.96794604272964,
+   "tempo_within_10pct": true,
+   "key_asked": "C minor",
+   "in_key_scale_share": 0.7916666666666666,
+   "tonic_share": 0.037037037037037035,
+   "n_notes": 216,
+   "tokens": 2048,
+   "seed": 1022
+  },
+  {
+   "id": 23,
+   "midi": "lm5_eval_B_win2048_constrained\\req23_s1023_148.387_2-4_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "Percussive",
+    "Strings",
+    "SynthLead"
+   ],
+   "families_written": [
+    "SynthLead",
+    "Strings",
+    "Percussive"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 148.387,
+   "tempo_written": 148.38703295181378,
+   "tempo_within_10pct": true,
+   "key_asked": "F major",
+   "in_key_scale_share": 0.828,
+   "tonic_share": 0.396,
+   "n_notes": 250,
+   "tokens": 1242,
+   "seed": 1023
+  },
+  {
+   "id": 24,
+   "midi": "lm5_eval_B_win2048_constrained\\req24_s1024_134.839_4-4_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "ChromPerc",
+    "Ethnic",
+    "Guitar"
+   ],
+   "families_written": [
+    "Guitar",
+    "ChromPerc",
+    "Ethnic"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 134.839,
+   "tempo_written": 134.83903590089332,
+   "tempo_within_10pct": true,
+   "key_asked": "Bb major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.5568181818181818,
+   "n_notes": 176,
+   "tokens": 966,
+   "seed": 1024
+  },
+  {
+   "id": 25,
+   "midi": "lm5_eval_B_win2048_constrained\\req25_s1025_107.742_2-4_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 4,
+   "parts_delta": -1,
+   "families_asked": [
+    "Bass",
+    "Ethnic",
+    "Percussive",
+    "SFX",
+    "SynthFX"
+   ],
+   "families_written": [
+    "Bass",
+    "Ethnic",
+    "Percussive",
+    "SFX"
+   ],
+   "families_missing": [
+    "SynthFX"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 107.742,
+   "tempo_written": 107.74197950747549,
+   "tempo_within_10pct": true,
+   "key_asked": "A minor",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.0,
+   "n_notes": 106,
+   "tokens": 520,
+   "seed": 1025
+  },
+  {
+   "id": 26,
+   "midi": "lm5_eval_B_win2048_constrained\\req26_s1026_134.839_other_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 2,
+   "parts_delta": -3,
+   "families_asked": [
+    "Brass",
+    "Piano",
+    "Pipe",
+    "Reed",
+    "SFX"
+   ],
+   "families_written": [
+    "Piano",
+    "Brass"
+   ],
+   "families_missing": [
+    "Pipe",
+    "Reed",
+    "SFX"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 134.839,
+   "tempo_written": 134.83903590089332,
+   "tempo_within_10pct": true,
+   "key_asked": "G major",
+   "in_key_scale_share": 0.9748427672955975,
+   "tonic_share": 0.2578616352201258,
+   "n_notes": 159,
+   "tokens": 627,
+   "seed": 1026
+  },
+  {
+   "id": 27,
+   "midi": "lm5_eval_B_win2048_constrained\\req27_s1027_94.194_2-4_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 5,
+   "parts_delta": 0,
+   "families_asked": [
+    "Brass",
+    "ChromPerc",
+    "Guitar",
+    "Organ",
+    "SynthPad"
+   ],
+   "families_written": [
+    "Guitar",
+    "Organ",
+    "SynthPad",
+    "Brass",
+    "ChromPerc"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 94.194,
+   "tempo_written": 94.1940365755444,
+   "tempo_within_10pct": true,
+   "key_asked": "D major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.12195121951219512,
+   "n_notes": 82,
+   "tokens": 410,
+   "seed": 1027
+  },
+  {
+   "id": 28,
+   "midi": "lm5_eval_B_win2048_constrained\\req28_s1028_80.645_3-4_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 2,
+   "parts_delta": -2,
+   "families_asked": [
+    "Brass",
+    "Piano",
+    "Reed",
+    "SynthPad"
+   ],
+   "families_written": [
+    "Reed",
+    "Piano"
+   ],
+   "families_missing": [
+    "Brass",
+    "SynthPad"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 80.645,
+   "tempo_written": 80.64505289643428,
+   "tempo_within_10pct": true,
+   "key_asked": "Ab minor",
+   "in_key_scale_share": 0.8611111111111112,
+   "tonic_share": 0.1527777777777778,
+   "n_notes": 72,
+   "tokens": 291,
+   "seed": 1028
+  },
+  {
+   "id": 29,
+   "midi": "lm5_eval_B_win2048_constrained\\req29_s1029_73.871_6-8_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "Bass",
+    "Pipe",
+    "SynthLead"
+   ],
+   "families_written": [
+    "SynthLead",
+    "Bass",
+    "Pipe"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 73.871,
+   "tempo_written": 73.87097449358369,
+   "tempo_within_10pct": true,
+   "key_asked": "F# minor",
+   "in_key_scale_share": 0.9320113314447592,
+   "tonic_share": 0.3937677053824363,
+   "n_notes": 353,
+   "tokens": 2048,
+   "seed": 1029
+  },
+  {
+   "id": 30,
+   "midi": "lm5_eval_B_win2048_constrained\\req30_s1030_155.161_other_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 1,
+   "parts_delta": -3,
+   "families_asked": [
+    "Bass",
+    "Guitar",
+    "Percussive",
+    "Strings"
+   ],
+   "families_written": [
+    "Strings"
+   ],
+   "families_missing": [
+    "Bass",
+    "Guitar",
+    "Percussive"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 155.161,
+   "tempo_written": 155.16104423382768,
+   "tempo_within_10pct": true,
+   "key_asked": "F minor",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.011494252873563218,
+   "n_notes": 87,
+   "tokens": 390,
+   "seed": 1030
+  },
+  {
+   "id": 31,
+   "midi": "lm5_eval_B_win2048_constrained\\req31_s1031_128.065_4-4_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 2,
+   "parts_delta": -3,
+   "families_asked": [
+    "ChromPerc",
+    "Organ",
+    "Piano",
+    "Pipe",
+    "SynthLead"
+   ],
+   "families_written": [
+    "Piano",
+    "Pipe"
+   ],
+   "families_missing": [
+    "ChromPerc",
+    "Organ",
+    "SynthLead"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 128.065,
+   "tempo_written": 128.06502288095075,
+   "tempo_within_10pct": true,
+   "key_asked": "C# major",
+   "in_key_scale_share": 0.975,
+   "tonic_share": 0.25833333333333336,
+   "n_notes": 120,
+   "tokens": 499,
+   "seed": 1031
+  },
+  {
+   "id": 32,
+   "midi": "lm5_eval_B_win2048_constrained\\req32_s1032_94.194_other_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 3,
+   "parts_delta": -1,
+   "families_asked": [
+    "Brass",
+    "Percussive",
+    "Strings",
+    "SynthFX"
+   ],
+   "families_written": [
+    "Brass",
+    "Strings",
+    "SynthFX"
+   ],
+   "families_missing": [
+    "Percussive"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 94.194,
+   "tempo_written": 94.1940365755444,
+   "tempo_within_10pct": true,
+   "key_asked": "C# minor",
+   "in_key_scale_share": 0.994140625,
+   "tonic_share": 0.2734375,
+   "n_notes": 512,
+   "tokens": 2048,
+   "seed": 1032
+  },
+  {
+   "id": 33,
+   "midi": "lm5_eval_B_win2048_constrained\\req33_s1033_155.161_4-4_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 4,
+   "parts_delta": 0,
+   "families_asked": [
+    "Brass",
+    "Ensemble",
+    "Guitar",
+    "Strings"
+   ],
+   "families_written": [
+    "Guitar",
+    "Ensemble",
+    "Strings",
+    "Brass"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 155.161,
+   "tempo_written": 155.16104423382768,
+   "tempo_within_10pct": true,
+   "key_asked": "F# minor",
+   "in_key_scale_share": 0.9422382671480144,
+   "tonic_share": 0.23465703971119134,
+   "n_notes": 277,
+   "tokens": 1145,
+   "seed": 1033
+  },
+  {
+   "id": 34,
+   "midi": "lm5_eval_B_win2048_constrained\\req34_s1034_100.968_6-8_5p.mid",
+   "parts_asked": 5,
+   "parts_written": 5,
+   "parts_delta": 0,
+   "families_asked": [
+    "ChromPerc",
+    "Guitar",
+    "Percussive",
+    "Reed",
+    "SFX"
+   ],
+   "families_written": [
+    "Reed",
+    "Guitar",
+    "ChromPerc",
+    "Percussive",
+    "SFX"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 100.968,
+   "tempo_written": 100.96794604272964,
+   "tempo_within_10pct": true,
+   "key_asked": "G major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.1766848816029144,
+   "n_notes": 549,
+   "tokens": 2048,
+   "seed": 1034
+  },
+  {
+   "id": 35,
+   "midi": "lm5_eval_B_win2048_constrained\\req35_s1035_114.516_2-4_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 3,
+   "parts_delta": -1,
+   "families_asked": [
+    "Guitar",
+    "Percussive",
+    "Pipe",
+    "Reed"
+   ],
+   "families_written": [
+    "Reed",
+    "Guitar",
+    "Pipe"
+   ],
+   "families_missing": [
+    "Percussive"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 114.516,
+   "tempo_written": 114.51605515093216,
+   "tempo_within_10pct": true,
+   "key_asked": "Bb major",
+   "in_key_scale_share": 1.0,
+   "tonic_share": 0.11206896551724138,
+   "n_notes": 232,
+   "tokens": 1010,
+   "seed": 1035
+  },
+  {
+   "id": 36,
+   "midi": "lm5_eval_B_win2048_constrained\\req36_s1036_155.161_6-8_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "Bass",
+    "ChromPerc",
+    "Percussive"
+   ],
+   "families_written": [
+    "Percussive",
+    "Bass",
+    "ChromPerc"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 155.161,
+   "tempo_written": 155.16104423382768,
+   "tempo_within_10pct": true,
+   "key_asked": "F# minor",
+   "in_key_scale_share": 0.99,
+   "tonic_share": 0.175,
+   "n_notes": 200,
+   "tokens": 1436,
+   "seed": 1036
+  },
+  {
+   "id": 37,
+   "midi": "lm5_eval_B_win2048_constrained\\req37_s1037_141.613_4-4_4p.mid",
+   "parts_asked": 4,
+   "parts_written": 4,
+   "parts_delta": 0,
+   "families_asked": [
+    "Brass",
+    "Guitar",
+    "SFX",
+    "SynthFX"
+   ],
+   "families_written": [
+    "Guitar",
+    "Brass",
+    "SFX",
+    "SynthFX"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 141.613,
+   "tempo_written": 141.61297174821215,
+   "tempo_within_10pct": true,
+   "key_asked": "B minor",
+   "in_key_scale_share": 0.8857868020304569,
+   "tonic_share": 0.16243654822335024,
+   "n_notes": 394,
+   "tokens": 1527,
+   "seed": 1037
+  },
+  {
+   "id": 38,
+   "midi": "lm5_eval_B_win2048_constrained\\req38_s1038_87.419_12-8_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 2,
+   "parts_delta": -1,
+   "families_asked": [
+    "Brass",
+    "Organ",
+    "Reed"
+   ],
+   "families_written": [
+    "Organ",
+    "Brass"
+   ],
+   "families_missing": [
+    "Reed"
+   ],
+   "all_requested_present": false,
+   "tempo_asked": 87.419,
+   "tempo_written": 87.41895534348365,
+   "tempo_within_10pct": true,
+   "key_asked": "A minor",
+   "in_key_scale_share": 0.987012987012987,
+   "tonic_share": 0.5194805194805194,
+   "n_notes": 77,
+   "tokens": 465,
+   "seed": 1038
+  },
+  {
+   "id": 39,
+   "midi": "lm5_eval_B_win2048_constrained\\req39_s1039_134.839_6-8_3p.mid",
+   "parts_asked": 3,
+   "parts_written": 3,
+   "parts_delta": 0,
+   "families_asked": [
+    "Bass",
+    "Brass",
+    "Ensemble"
+   ],
+   "families_written": [
+    "Ensemble",
+    "Bass",
+    "Brass"
+   ],
+   "families_missing": [],
+   "all_requested_present": true,
+   "tempo_asked": 134.839,
+   "tempo_written": 134.83903590089332,
+   "tempo_within_10pct": true,
+   "key_asked": "Ab minor",
+   "in_key_scale_share": 0.44029850746268656,
+   "tonic_share": 0.0,
+   "n_notes": 134,
+   "tokens": 626,
+   "seed": 1039
+  }
+ ]
+}

@@ -17,6 +17,10 @@ Weights live on Hugging Face, not in this repo:
 | LM 3 | [Stavion-Colquitt/MIDI-GPT-LM3](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM3) | MIT |
 | LM 4 | [Stavion-Colquitt/MIDI-GPT-LM4](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM4) | CC BY-NC 4.0 |
 | LM 4B | [Stavion-Colquitt/MIDI-GPT-LM4B](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM4B) | CC BY-NC 4.0 |
+| LM 5 A | [Stavion-Colquitt/MIDI-GPT-LM5-A](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM5-A) | CC BY-NC 4.0 |
+| LM 5 B | [Stavion-Colquitt/MIDI-GPT-LM5-B](https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM5-B) | CC BY-NC 4.0 |
+
+**LM 5** (two models, 4-bar-block format, A tells roles, B tells roles and instruments) is in [LM5/](LM5) with its own results, which use a different protocol from the table below and are not comparable with it. The Hugging Face links for LM 5 work once the repos are made public.
 
 Licences: **code is MIT** (see `LICENSE`). **LM 4 weights are CC BY-NC 4.0** because its training data includes
 GigaMIDI, which is non-commercial; LM 2 and LM 3 weights are MIT. The Lakh MIDI Dataset credit applies to all three.

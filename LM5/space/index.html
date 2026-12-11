@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIDI GPT LM 5: A vs B, in your browser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>MIDI GPT LM 5: A vs B</h1>
+  <p class="lede">Two 43M-parameter GPTs <b>trained from scratch</b> on Lakh and GigaMIDI, built to write multi-instrument songs in 4-bar blocks. <b>A</b> only tags each part with a role (lead, bass, chords, drums) and the instruments are filled in afterwards. <b>B</b> is told the lead first and the instrument family of every part. Ask for a tempo, key and band, and compare. The models run <b>on your device</b> (ONNX in WebAssembly): nothing is sent to a server.</p>
+  <p class="note">This is a research test page, not a polished product. The browser version writes inside the model's 2,048-token window, so a song is a few 4-bar blocks long. Outputs can echo familiar songs because the training data is crowd-sourced transcriptions. Non-commercial use only (CC BY-NC 4.0).</p>
+
+  <section class="card">
+    <div class="grid">
+      <label>Model
+        <select id="var">
+          <option value="B">B: lead first, roles + instrument families</option>
+          <option value="A">A: roles only, instruments assigned after</option>
+          <option value="AB">Both (same request, A then B)</option>
+        </select>
+      </label>
+      <label><span>Tempo <output id="bpmOut">120</output> BPM <small>(snaps to the model's 32-step grid)</small></span><input id="bpm" type="range" min="50" max="220" value="120"></label>
+      <label>Key<select id="key"></select></label>
+      <label>Time signature<select id="ts"></select></label>
+      <label><span>Note density <output id="denOut">3</output> <small>(0 sparse, 5 dense)</small></span><input id="den" type="range" min="0" max="5" value="3"></label>
+      <label><span>Blocks <output id="blkOut">4</output> <small>(4 bars each; stops early if the window fills)</small></span><input id="blk" type="range" min="1" max="8" value="4"></label>
+      <label><span>Temperature <output id="tmpOut">0.9</output></span><input id="tmp" type="range" min="0.6" max="1.1" step="0.05" value="0.9"></label>
+      <label>Lead instrument<select id="lead"></select></label>
+    </div>
+    <fieldset><legend>Instruments (up to 8)</legend><div id="inst" class="chips"></div></fieldset>
+    <div class="row">
+      <label class="seed">Seed <input id="seed" type="number" placeholder="random"></label>
+      <button id="go" class="primary">Generate</button>
+      <button id="play" disabled>Play</button>
+      <a id="dl" class="btn disabled" download="lm5.mid">Download MIDI</a>
+    </div>
+    <div id="viewrow" class="row" hidden><span class="muted">Showing</span><div class="seg"><button id="viewA">A</button><button id="viewB">B</button></div></div>
+    <div class="bar"><div id="prog"></div></div>
+    <p id="status" class="status">Ready. Each model (about 95 MB) downloads the first time you use it.</p>
+  </section>
+
+  <section class="card">
+    <canvas id="roll" width="1000" height="360"></canvas>
+    <div id="legend" class="chips small"></div>
+  </section>
+
+  <p class="foot">Models: <a href="https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM5-A">MIDI-GPT-LM5-A</a> and <a href="https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM5-B">MIDI-GPT-LM5-B</a> · Earlier versions: <a href="https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM4">LM 4</a> · Code: <a href="https://github.com/Stavion-Colquitt/MIDI-GPT">GitHub</a> · Training data: <a href="https://colinraffel.com/projects/lmd/">Lakh MIDI Dataset</a> (Colin Raffel, CC BY 4.0) and <a href="https://huggingface.co/datasets/Metacreation/GigaMIDI">GigaMIDI</a> (CC BY-NC 4.0) · Playback: <a href="https://github.com/spessasus/spessasynth_lib">SpessaSynth</a> with GeneralUser GS by S. Christian Collins · AI-assisted with Claude; creative and technical decisions are Stavion's.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
