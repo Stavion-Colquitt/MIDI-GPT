@@ -101,6 +101,31 @@ of real songs is 0.51; higher means the parts sit on one grid more than a human 
 
 Sources: `LM5/results/`, `eval/` baselines.
 
+## Accidentals (notes outside the key's scale)
+
+Share of non-drum notes outside the scale of the file's own detected key, per file. This replaces the numbers from the
+18M pilots (LM 5 A 18.4%, B 15.5%), which were far above real songs; the finished 43M models are not.
+
+| | real songs | LM 4 | LM 4B | LM 5 A | LM 5 B |
+|---|---|---|---|---|---|
+| Mean accidental share of notes | 9.4% | 5.3% | 6.5% | 7.6% | 3.4% |
+| Median | 6.7% | 2.6% | 6.6% | 3.1% | 0.7% |
+| Files with any accidental | 94% | 71% | 83% | 74% | 68% |
+| Files with at least 5% | 59% | 42% | 54% | 44% | 21% |
+| Files with at least 10% | 39% | 21% | 25% | 32% | 11% |
+| Files with at least 20% | 14% | 4% | 2% | 12% | 4% |
+| Files scored | 387 | 48 | 48 | 34 | 28 |
+
+Real songs: 387 held-out validation songs (Lakh and GigaMIDI). LM 4 and LM 4B: their 60-request outputs. LM 5 A and B:
+the 40 constrained-sampling outputs (up to 4 blocks, no drums asked for). Free sampling gives the same picture (A 7.3%,
+B 3.5% mean); all columns are in `results/lm5_accidentals_final.md`. **Read with care:**
+- A file only counts if it has at least 100 notes, 2 or more non-drum tracks and a detected key, so few LM 5 files are scored, B fewest
+  (28 of 40; four of its sparse files had no detectable key). The sets are small and the numbers move by a few points between seeds.
+- The key is detected from the notes themselves, so this is a soft measure.
+- LM 5 files are short and sparse, real songs are whole songs; fewer accidentals is not automatically better, real
+  arrangements use chromatic notes on purpose. LM 5 B writes clearly fewer than real music (3.4% against 9.4%), A is close to real (7.6%).
+- Source: `lm5_accidentals.py` (same script, sets changed).
+
 ## Tempo: why the bigger model did not help (new, 2026-12-07)
 
 Full analysis in `docs/NULL_BASELINE_AND_TEMPO.md` and `COMPARISON_LM2_LM3_LM4.md` (sections 6 to 9); numbers from
